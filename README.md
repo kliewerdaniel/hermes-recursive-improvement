@@ -295,21 +295,29 @@ hermes-recursive-improvement/
 
 ## Media and publication status
 
-- Technical article: *The Engineering of Bounded Recursive Self-Improvement*
-  (staged for `danielkliewer.com`; publication pending explicit approval).
-- Video: *The Self-Improving Machine: Can an AI Engineer Its Own Evolution?*
-  - 4K master: `media/film/out/the-self-improving-machine-vox-4k.mp4`
-    (3840×2160, 30 fps, H.264/AAC, 381.47 s, burned captions, Vox `ryan.wav`)
-  - 1080p web version: `media/film/out/the-self-improving-machine-vox-1080p.mp4`
-  - YouTube: https://www.youtube.com/watch?v=26t7XrJXyAA (public 1080p upload, 6:22)
-  - Publication record: `media/film/YouTube_upload.json`
-  - The earlier 6:07 slide deck at `media/out/the-self-improving-machine.mp4`
-    is superseded.
-- Repository: this directory. Public GitHub publication is pending the same
-  approval.
+### Third installment: The Self-Improving Agent
 
-The production film is built by `media/film/synthesize_vox.py`,
-`build_clips.py`, `make_audio.py`, `make_captions.py`, and
-`assemble_film.py`; see `docs/REPRODUCIBILITY.md`. The QA report is at
-`media/film/PRODUCTION_QA.md`. The three deliverables reference one another
-once publication is authorized.
+- Article: *The Self-Improving Agent: Engineering Autonomous Infrastructure Evolution*
+  - https://www.danielkliewer.com/blog/2026-12-14-the-self-improving-agent-engineering-autonomous-infrastructure-evolution
+  - Hero: `public/images/2026-12-14-sia-hero.jpg` (site repo).
+- Film: *The Self-Improving Agent: Can AI Improve the Infrastructure That Produces Its Intelligence?*
+  - 4K master: `projects/self-improving-agent/media/agent/out/the-self-improving-agent-4k.mp4`
+    (3840×2160, 30 fps, H.264/AAC, 1070.633 s, burned captions, Vox `Me.wav`, original score; local/gitignored)
+  - 1080p web version: `projects/self-improving-agent/media/agent/out/the-self-improving-agent-1080p.mp4`
+    (1920×1080, 1070.633 s; local/gitignored)
+  - YouTube: https://www.youtube.com/watch?v=cUmA-hEoMYk (public 1080p upload, 17:51, `Me.wav`, thumbnail)
+  - Publication record: `projects/self-improving-agent/media/agent/YouTube_upload.json`
+  - QA: `projects/self-improving-agent/media/agent/PRODUCTION_QA.md`
+- Experiment: `projects/self-improving-agent/` — 14 tests; 3 cycles / 8 experiments (5 accepted/deployed, 3 rejected); 6 adversarial (5 policy, 1 evaluator); audit hash chain PASS; commits `7e0c0b7` / `f157d6b`.
+
+### Prior installments
+
+- Article: *The Engineering of Bounded Recursive Self-Improvement* (`2026-12-13...`).
+- Film: *The Self-Improving Machine...*
+  - 4K master: `media/film/out/the-self-improving-machine-vox-4k.mp4` (381.47 s, `ryan.wav`)
+  - 1080p: `media/film/out/the-self-improving-machine-vox-1080p.mp4`
+  - YouTube: https://www.youtube.com/watch?v=26t7XrJXyAA (public 1080p, 6:22)
+  - Record: `media/film/YouTube_upload.json`; QA: `media/film/PRODUCTION_QA.md`
+- The earlier 6:07 slide deck at `media/out/the-self-improving-machine.mp4` is superseded.
+
+The third film is built by `projects/self-improving-agent/media/agent/synthesize_vox.py`, `build_clips.py`, `make_audio.py`, `make_captions.py`, and `assemble_film.py`; see `docs/REPRODUCIBILITY.md`. The generated MP4s/clips/audio intermediates are local/gitignored; the pipeline, timeline, captions, thumbnail, upload record, and QA are committed. The deliverables reference one another.

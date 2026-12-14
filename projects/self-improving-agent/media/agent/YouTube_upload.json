@@ -1,0 +1,21 @@
+{
+  "video_id": "cUmA-hEoMYk",
+  "url": "https://www.youtube.com/watch?v=cUmA-hEoMYk",
+  "privacy_status": "public",
+  "title": "The Self-Improving Agent: Can AI Improve the Infrastructure That Produces Its Intelligence?",
+  "channel": "UCBoy9kV-9XljfTrRcGgRRmA",
+  "uploaded_at": "2026-12-14T02:57:52.817921+00:00",
+  "bytes": 299747861,
+  "sha256": "d13903ccedcbe7b2d68ee851ab10e1f2a416b9b4470288456a9d624d7d2d15b5",
+  "duration_seconds": 1071,
+  "thumbnail": "https://i.ytimg.com/vi/cUmA-hEoMYk/maxresdefault.jpg",
+  "thumbnail_set": true,
+  "authorized": true,
+  "contains_synthetic_media": true,
+  "voice": "Me.wav",
+  "duration_seconds_local": 1070.633,
+  "duration_source": "yt-dlp",
+  "verified": true,
+  "note": "yt-dlp: 1071 s (17:51), public, Daniel Kliewer",
+  "duration_iso8601": "PT17M51S"
+}

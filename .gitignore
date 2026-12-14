@@ -24,3 +24,9 @@ media/film/audio/
 media/film/out/*.mp4
 media/film/clips/*.mp4
 media/out/*.mp4
+
+# Generated new-mission film intermediates
+projects/self-improving-agent/media/agent/audio/
+projects/self-improving-agent/media/agent/out/*.mp4
+projects/self-improving-agent/media/agent/clips/*.mp4
+projects/self-improving-agent/media/agent/.DS_Store

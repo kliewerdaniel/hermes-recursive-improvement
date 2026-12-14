@@ -136,3 +136,80 @@ The 4K master decodes cleanly and measures about -16.18 LUFS / -1.65 dBTP
 after AAC encoding. The generated source assets are in `media/film/`; the
 rendered MP4s are large and are not committed. `media/film/PRODUCTION_QA.md`
 records the decode, loudness, caption, and timing checks.
+
+## Self-improving-agent film (Me.wav) — third installment
+
+The third film is built in `projects/self-improving-agent/media/agent/` with local Vox TTS (`Me.wav`), EffectCraft, and ffmpeg-full. The experiment's media subsystem is a deterministic build-orchestration model; this film is a real production of the measured results.
+
+1. Start the local Vox server (outside the repo):
+
+   ```bash
+   cd ~/Documents/Projects/vox
+   venv/bin/python app.py   # http://127.0.0.1:7860
+   ```
+
+2. Re-synthesize the narration with Vox `Me.wav`. Completed sentence WAVs are
+   reused, so an interrupted run can resume:
+
+   ```bash
+   cd projects/self-improving-agent/media/agent
+   python3 synthesize_vox.py
+   ```
+
+   This writes `narration.json` (23 beats, 143 sentences, 1070.629 s) and
+   `audio/narration.wav` (peak -3 dBFS).
+
+3. Render the 23 4K/30 EffectCraft clips:
+
+   ```bash
+   python3 build_clips.py
+   ```
+
+   The 23 clips total 1063.733 s.
+
+4. Build the score, SFX, ducked mix, and loudness-normalized master:
+
+   ```bash
+   python3 make_audio.py
+   ```
+
+   The master is 1078.629 s, 48 kHz stereo 24-bit, -16.24 LUFS / -1.82 dBTP.
+
+5. Generate SRT/ASS captions from the sentence timeline:
+
+   ```bash
+   python3 make_captions.py
+   ```
+
+   This writes 143 cues (`captions.srt` / `captions.ass`).
+
+6. Assemble the 4K master with ffmpeg-full:
+
+   ```bash
+   python3 assemble_film.py
+   ```
+
+   Output: `out/the-self-improving-agent-4k.mp4` (1070.633 s, 3840x2160,
+   30 fps, H.264/AAC, 1,471,510,094 B). The assembly adds 0.3 s holds per beat
+   and trims to the narration timeline; the 1063.733 s of clips plus holds
+   lands on 1070.633 s.
+
+7. Create the 1080p web version by scaling the 4K master and copying audio:
+
+   ```bash
+   /opt/homebrew/opt/ffmpeg-full/bin/ffmpeg -i out/the-self-improving-agent-4k.mp4 \
+     -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset medium -crf 21 \
+     -pix_fmt yuv420p -c:a copy -movflags +faststart \
+     out/the-self-improving-agent-1080p.mp4
+   ```
+
+   Output: 299,747,861 B, 1920x1080/30, 1.913 Mbps, same audio.
+
+8. Verify: full decode exit 0 for both; 4K/1080p measure -16.22 LUFS /
+   -1.59 dBTP / LRA 7.60 after AAC; caption bands present at sampled times;
+   thumbnail 1280x720 and hero 1600x900 from the 1080p @330 s.
+
+9. Upload the 1080p publicly with the thumbnail and synthetic-media
+   disclosure, record `YouTube_upload.json`, and verify with yt-dlp. The MP4s,
+   clips, and audio intermediates are not committed; `PRODUCTION_QA.md`
+   records the checks. The 4K/1080p are local deliverables.

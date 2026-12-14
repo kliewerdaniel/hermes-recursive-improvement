@@ -16,8 +16,8 @@ media/out/*.txt
 experiments/*/baseline/
 experiments/*/candidate/
 experiments/*/restored/
-runs/workspaces/
-runs/sandbox/
+projects/self-improving-agent/runs/workspaces/
+projects/self-improving-agent/runs/sandbox/
 
 # Generated film deliverables and intermediates (source assets are kept)
 media/film/audio/

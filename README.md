@@ -301,6 +301,8 @@ hermes-recursive-improvement/
   - 4K master: `media/film/out/the-self-improving-machine-vox-4k.mp4`
     (3840×2160, 30 fps, H.264/AAC, 381.47 s, burned captions, Vox `ryan.wav`)
   - 1080p web version: `media/film/out/the-self-improving-machine-vox-1080p.mp4`
+  - YouTube: https://www.youtube.com/watch?v=26t7XrJXyAA (public 1080p upload, 6:22)
+  - Publication record: `media/film/YouTube_upload.json`
   - The earlier 6:07 slide deck at `media/out/the-self-improving-machine.mp4`
     is superseded.
 - Repository: this directory. Public GitHub publication is pending the same

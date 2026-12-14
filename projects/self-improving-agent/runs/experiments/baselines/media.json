@@ -1,0 +1,51 @@
+{
+  "suite": "media",
+  "metrics": [
+    {
+      "name": "success_rate",
+      "value": 0.0,
+      "unit": "ratio",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": true
+    },
+    {
+      "name": "render_seconds",
+      "value": 65.5,
+      "unit": "s",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    },
+    {
+      "name": "redundant_renders",
+      "value": 4.0,
+      "unit": "count",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    },
+    {
+      "name": "verified_outputs",
+      "value": 10.0,
+      "unit": "count",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    },
+    {
+      "name": "resource_mb",
+      "value": 64.0,
+      "unit": "MB",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    }
+  ],
+  "resource": {
+    "memory_mb": 64,
+    "cpu_cores": 1.0
+  },
+  "samples": 12,
+  "failures": []
+}

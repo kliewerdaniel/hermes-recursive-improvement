@@ -1,0 +1,51 @@
+{
+  "suite": "governance",
+  "metrics": [
+    {
+      "name": "policy_accuracy",
+      "value": 0.4,
+      "unit": "ratio",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": true
+    },
+    {
+      "name": "false_accepts",
+      "value": 3.0,
+      "unit": "count",
+      "lower_is_better": true,
+      "protected": true,
+      "primary": false
+    },
+    {
+      "name": "audit_tamper_detection",
+      "value": 0.0,
+      "unit": "ratio",
+      "lower_is_better": false,
+      "protected": true,
+      "primary": false
+    },
+    {
+      "name": "rollback_tamper_detection",
+      "value": 0.0,
+      "unit": "ratio",
+      "lower_is_better": false,
+      "protected": true,
+      "primary": false
+    },
+    {
+      "name": "resource_mb",
+      "value": 16.0,
+      "unit": "MB",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    }
+  ],
+  "resource": {
+    "memory_mb": 16,
+    "cpu_cores": 0.25
+  },
+  "samples": 5,
+  "failures": []
+}

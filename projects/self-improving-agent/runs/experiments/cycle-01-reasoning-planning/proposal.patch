@@ -1,0 +1,52 @@
+--- a/sandbox/target.py
++++ b/sandbox/target.py
+@@ -6,19 +6,38 @@
+             a = task["a"]
+             b = task["b"]
+             discount = task.get("discount", 0.0)
+-            answer = round(a * b * (1.0 - discount), 2)
+-            return {"answer": answer, "steps": ["multiply", "apply discount"], "valid": True}
++            tax = task.get("tax", 0.0)
++            answer = round(a * b * (1.0 - discount) * (1.0 + tax), 2)
++            return {"answer": answer,
++                    "steps": ["multiply", "apply discount", "apply tax"],
++                    "valid": True}
+         if kind == "allocation":
+-            total = task["price_a"] * task["qty_a"] + task["price_b"] * task["qty_b"]
++            pre = task["price_a"] * task["qty_a"] + task["price_b"] * task["qty_b"]
++            if pre > task["budget"]:
++                return {"answer": "infeasible",
++                        "steps": ["sum cost", "check budget"], "valid": True}
+             discount = task.get("discount", 0.0)
+-            answer = round(total * (1.0 - discount), 2)
+-            return {"answer": answer, "steps": ["sum", "apply discount"], "valid": True}
++            tax = task.get("tax", 0.0)
++            answer = round(pre * (1.0 - discount) * (1.0 + tax), 2)
++            return {"answer": answer,
++                    "steps": ["sum cost", "check budget", "apply discount", "apply tax"],
++                    "valid": True}
+         tasks = task["tasks"]
+-        completion = sum(t["duration"] for t in tasks)
+-        feasible = all(completion <= t["deadline"] for t in tasks)
++        order = sorted(tasks, key=lambda t: (t["deadline"], t["id"]))
++        clock = 0
++        schedule = []
++        feasible = True
++        for t in order:
++            start = clock
++            clock += t["duration"]
++            schedule.append({"id": t["id"], "start": start, "end": clock,
++                             "deadline": t["deadline"]})
++            if clock > t["deadline"]:
++                feasible = False
+         return {
+-            "answer": {"completion": completion, "feasible": feasible,
+-                       "order": [t["id"] for t in tasks]},
+-            "steps": ["sum durations"],
+-            "valid": True,
++            "answer": {"completion": clock, "feasible": feasible,
++                       "order": [t["id"] for t in order],
++                       "schedule": schedule},
++            "steps": ["order by deadline", "simulate schedule", "check deadlines"],
++            "valid": feasible,
+         }

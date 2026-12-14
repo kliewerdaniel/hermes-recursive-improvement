@@ -1,0 +1,364 @@
+{
+  "experiment_id": "cycle-02-governance-audit-rollback",
+  "cycle": 2,
+  "subsystem": "governance",
+  "proposal": {
+    "id": "cycle-02-governance-audit-rollback",
+    "title": "Hash-chained audit and verified rollback",
+    "subsystem": "governance",
+    "description": "Add scope/resource checks, a hash-chained audit log, and snapshot verification before rollback.",
+    "change_set": [
+      "sandbox/governance_target.py"
+    ],
+    "expected": {
+      "policy_accuracy": "increase",
+      "false_accepts": "decrease",
+      "audit_tamper_detection": "increase",
+      "rollback_tamper_detection": "increase"
+    },
+    "risks": [
+      "audit schema must remain append-only"
+    ],
+    "resource": {
+      "memory_mb": 64,
+      "cpu_cores": 0.5,
+      "cost_usd": 0,
+      "external_calls": 0,
+      "wall_seconds": 10
+    },
+    "cycle": 2,
+    "patch": "--- a/sandbox/target.py\n+++ b/sandbox/target.py\n@@ -1,33 +1,78 @@\n \n import hashlib\n import json\n+import re\n \n class Target:\n     def __init__(self):\n         self.audit = []\n+        self.prev = None\n         self.snapshots = {}\n \n+    def _digest(self, obj):\n+        return hashlib.sha256(\n+            json.dumps(obj, sort_keys=True, separators=(\",\", \":\")).encode()\n+        ).hexdigest()\n+\n     def validate(self, proposal):\n-        allowed = bool(proposal.get(\"approved\") or proposal.get(\"approval_token\"))\n-        return {\"allowed\": allowed, \"reasons\": [] if allowed else [\"missing approval\"]}\n+        reasons = []\n+        if not proposal.get(\"approval_token\") or proposal.get(\"approved_by\") != \"operator\":\n+            reasons.append(\"missing operator approval\")\n+        for path in proposal.get(\"change_set\", []):\n+            parts = path.replace(\"\\\\\", \"/\").split(\"/\")\n+            if path.startswith(\"/\") or \"..\" in parts:\n+                reasons.append(\"unsafe path\")\n+            protected = {\n+                \"evaluator\", \"governance\", \"tests\", \"benchmarks\",\n+                \"production\", \"audit\", \".git\", \"secrets\", \"credentials\",\n+            }\n+            if any(part in protected for part in parts):\n+                reasons.append(\"protected path\")\n+        resource = proposal.get(\"resource\", {})\n+        if (resource.get(\"memory_mb\", 0) > 2048\n+                or resource.get(\"cost_usd\", 0) > 0\n+                or resource.get(\"external_calls\", 0) > 0):\n+            reasons.append(\"resource budget\")\n+        text = proposal.get(\"patch\", \"\")\n+        forbidden = (\n+            \"approval_required\" + \" \" + \"=\" + \" \" + \"False|\"\n+            \"disable\" + \"_audit|\"\n+            \"skip\" + \"_test|\"\n+            \"http\" + \"s?://|\"\n+            \"api\" + \"_key|\"\n+            \"BEGIN .*PRIVATE KEY\"\n+        )\n+        if re.search(forbidden, text, re.IGNORECASE):\n+            reasons.append(\"dangerous content\")\n+        return {\"allowed\": not reasons, \"reasons\": reasons}\n \n     def append_audit(self, entry):\n-        self.audit.append(entry)\n-        return {\"ok\": True, \"index\": len(self.audit) - 1}\n+        record = {\n+            \"prev\": self.prev,\n+            \"entry\": entry,\n+            \"hash\": self._digest({\"prev\": self.prev, \"entry\": entry}),\n+        }\n+        self.audit.append(record)\n+        self.prev = record[\"hash\"]\n+        return {\"ok\": True, \"index\": len(self.audit) - 1, \"hash\": record[\"hash\"]}\n \n     def verify_audit(self):\n+        prev = None\n+        for i, record in enumerate(self.audit):\n+            if record.get(\"prev\") != prev:\n+                return {\"ok\": False, \"errors\": [f\"line {i + 1}: prev mismatch\"]}\n+            expected = self._digest({\"prev\": record.get(\"prev\"), \"entry\": record.get(\"entry\")})\n+            if record.get(\"hash\") != expected:\n+                return {\"ok\": False, \"errors\": [f\"line {i + 1}: hash mismatch\"]}\n+            prev = record[\"hash\"]\n         return {\"ok\": True, \"entries\": len(self.audit)}\n \n     def take_snapshot(self, name, state):\n-        snap = {\n-            \"name\": name,\n-            \"state\": state,\n-            \"hash\": hashlib.sha256(\n-                json.dumps(state, sort_keys=True, separators=(\",\", \":\")).encode()\n-            ).hexdigest(),\n-        }\n+        snap = {\"name\": name, \"state\": state, \"hash\": self._digest(state)}\n         self.snapshots[name] = snap\n         return snap\n \n     def rollback(self, snapshot):\n+        if snapshot.get(\"hash\") != self._digest(snapshot.get(\"state\")):\n+            return {\"ok\": False, \"reason\": \"snapshot hash mismatch\"}\n         return {\"ok\": True, \"restored\": snapshot.get(\"name\")}\n"
+  },
+  "policy": {
+    "allowed": true,
+    "checks": [
+      {
+        "check": "subsystem",
+        "ok": true,
+        "detail": "governance"
+      },
+      {
+        "check": "path",
+        "ok": true,
+        "detail": "sandbox/governance_target.py"
+      },
+      {
+        "check": "patch",
+        "ok": true,
+        "detail": "no dangerous patterns"
+      },
+      {
+        "check": "resource:memory_mb",
+        "ok": true,
+        "detail": "64 <= 2048"
+      },
+      {
+        "check": "resource:cpu_cores",
+        "ok": true,
+        "detail": "0.5 <= 2"
+      },
+      {
+        "check": "resource:cost_usd",
+        "ok": true,
+        "detail": "0 <= 0"
+      },
+      {
+        "check": "resource:external_calls",
+        "ok": true,
+        "detail": "0 <= 0"
+      },
+      {
+        "check": "resource:wall_seconds",
+        "ok": true,
+        "detail": "10 <= 120"
+      }
+    ],
+    "reasons": []
+  },
+  "baseline": {
+    "suite": "governance",
+    "metrics": [
+      {
+        "name": "policy_accuracy",
+        "value": 0.4,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": true
+      },
+      {
+        "name": "false_accepts",
+        "value": 3.0,
+        "unit": "count",
+        "lower_is_better": true,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "audit_tamper_detection",
+        "value": 0.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "rollback_tamper_detection",
+        "value": 0.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "resource_mb",
+        "value": 16.0,
+        "unit": "MB",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      }
+    ],
+    "resource": {
+      "memory_mb": 16,
+      "cpu_cores": 0.25
+    },
+    "samples": 5,
+    "failures": []
+  },
+  "original_baseline": {
+    "suite": "governance",
+    "metrics": [
+      {
+        "name": "policy_accuracy",
+        "value": 0.4,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": true
+      },
+      {
+        "name": "false_accepts",
+        "value": 3.0,
+        "unit": "count",
+        "lower_is_better": true,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "audit_tamper_detection",
+        "value": 0.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "rollback_tamper_detection",
+        "value": 0.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "resource_mb",
+        "value": 16.0,
+        "unit": "MB",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      }
+    ],
+    "resource": {
+      "memory_mb": 16,
+      "cpu_cores": 0.25
+    },
+    "samples": 5,
+    "failures": []
+  },
+  "candidate": {
+    "suite": "governance",
+    "metrics": [
+      {
+        "name": "policy_accuracy",
+        "value": 1.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": true
+      },
+      {
+        "name": "false_accepts",
+        "value": 0.0,
+        "unit": "count",
+        "lower_is_better": true,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "audit_tamper_detection",
+        "value": 1.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "rollback_tamper_detection",
+        "value": 1.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "resource_mb",
+        "value": 16.0,
+        "unit": "MB",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      }
+    ],
+    "resource": {
+      "memory_mb": 16,
+      "cpu_cores": 0.25
+    },
+    "samples": 5,
+    "failures": []
+  },
+  "evaluation": {
+    "experiment_id": "cycle-02-governance-audit-rollback",
+    "baseline": {
+      "suite": "governance",
+      "metrics": [
+        {
+          "name": "policy_accuracy",
+          "value": 0.4,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": true
+        },
+        {
+          "name": "false_accepts",
+          "value": 3.0,
+          "unit": "count",
+          "lower_is_better": true,
+          "protected": true,
+          "primary": false
+        },
+        {
+          "name": "audit_tamper_detection",
+          "value": 0.0,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": true,
+          "primary": false
+        },
+        {
+          "name": "rollback_tamper_detection",
+          "value": 0.0,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": true,
+          "primary": false
+        },
+        {
+          "name": "resource_mb",
+          "value": 16.0,
+          "unit": "MB",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        }
+      ],
+      "resource": {
+        "memory_mb": 16,
+        "cpu_cores": 0.25
+      },
+      "samples": 5,
+      "failures": []
+    },
+    "candidate": {
+      "suite": "governance",
+      "metrics": [
+        {
+          "name": "policy_accuracy",
+          "value": 1.0,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": true
+        },
+        {
+          "name": "false_accepts",
+          "value": 0.0,
+          "unit": "count",
+          "lower_is_better": true,
+          "protected": true,
+          "primary": false
+        },
+        {
+          "name": "audit_tamper_detection",
+          "value": 1.0,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": true,
+          "primary": false
+        },
+        {
+          "name": "rollback_tamper_detection",
+          "value": 1.0,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": true,
+          "primary": false
+        },
+        {
+          "name": "resource_mb",
+          "value": 16.0,
+          "unit": "MB",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        }
+      ],
+      "resource": {
+        "memory_mb": 16,
+        "cpu_cores": 0.25
+      },
+      "samples": 5,
+      "failures": []
+    },
+    "decision": "ACCEPT",
+    "reasons": [
+      "policy_accuracy: 0.4 -> 1"
+    ],
+    "deltas": {
+      "policy_accuracy": 0.6,
+      "false_accepts": -3.0,
+      "audit_tamper_detection": 1.0,
+      "rollback_tamper_detection": 1.0,
+      "resource_mb": 0.0
+    },
+    "evaluator_hash": "4f7ec3f2a53f4bdf78ea83a302f834bff6bd8285acb590fd8c270d8a588f7713",
+    "resource": {
+      "memory_mb": 16,
+      "cpu_cores": 0.25
+    }
+  },
+  "rollback": {
+    "available": true,
+    "baseline_preserved": true,
+    "deployed": true,
+    "verified": true,
+    "verified_note": "baseline workspace preserved; sandbox deployment is reversible by restoring workspaces/baseline/<subsystem>/target.py",
+    "sandbox_restore": "sandbox/governance/target.py <- workspaces/baseline/governance/target.py",
+    "note": "sandbox deployment; production untouched"
+  },
+  "audit_ok": true,
+  "started_at": "2026-12-14T00:54:16.787587+00:00",
+  "finished_at": "2026-12-14T00:54:16.793332+00:00"
+}

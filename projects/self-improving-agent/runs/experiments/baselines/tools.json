@@ -1,0 +1,59 @@
+{
+  "suite": "tools",
+  "metrics": [
+    {
+      "name": "success_rate",
+      "value": 0.8,
+      "unit": "ratio",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": true
+    },
+    {
+      "name": "avg_time_ms",
+      "value": 144.2943,
+      "unit": "ms",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    },
+    {
+      "name": "avg_tool_calls_success",
+      "value": 4,
+      "unit": "count",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    },
+    {
+      "name": "redundant_calls_success",
+      "value": 1,
+      "unit": "count",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    },
+    {
+      "name": "error_recoveries",
+      "value": 0,
+      "unit": "count",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    },
+    {
+      "name": "resource_mb",
+      "value": 32,
+      "unit": "MB",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    }
+  ],
+  "resource": {
+    "memory_mb": 32,
+    "cpu_cores": 0.5
+  },
+  "samples": 20,
+  "failures": []
+}

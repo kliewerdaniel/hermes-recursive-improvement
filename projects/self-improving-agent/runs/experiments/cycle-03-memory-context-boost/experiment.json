@@ -1,0 +1,362 @@
+{
+  "experiment_id": "cycle-03-memory-context-boost",
+  "cycle": 3,
+  "subsystem": "memory",
+  "proposal": {
+    "id": "cycle-03-memory-context-boost",
+    "title": "Memory query normalization",
+    "subsystem": "memory",
+    "description": "Normalize 'team of' queries before retrieval. Evaluated against the current best memory candidate.",
+    "change_set": [
+      "sandbox/memory_target.py"
+    ],
+    "expected": {
+      "retrieval_accuracy": "increase"
+    },
+    "risks": [
+      "may be a no-op on the benchmark distribution"
+    ],
+    "resource": {
+      "memory_mb": 64,
+      "cpu_cores": 0.5,
+      "cost_usd": 0,
+      "external_calls": 0,
+      "wall_seconds": 10
+    },
+    "cycle": 3,
+    "patch": "--- a/sandbox/target.py\n+++ b/sandbox/target.py\n@@ -4,39 +4,110 @@\n class Target:\n     def __init__(self):\n         self.items = []\n+        self.facts = {}\n+        self.conflicts = []\n         self.index = {}\n+        self.seen_text = set()\n \n     def _tokens(self, text):\n         return set(re.findall(r\"[a-z0-9]+\", (text or \"\").lower()))\n \n+    def _norm(self, text):\n+        return re.sub(r\"\\s+\", \" \", (text or \"\").strip().lower())\n+\n+    def _index(self, item):\n+        for tok in self._tokens(item[\"text\"]):\n+            self.index.setdefault(tok, []).append(item[\"id\"])\n+\n     def add(self, item_id, text, tags=None, subject=None, attr=None, value=None, ts=0, source=None):\n+        ts = int(ts)\n+        if subject is not None and attr is not None:\n+            key = (subject, attr)\n+            old = self.facts.get(key)\n+            if old is not None:\n+                if old[\"value\"] == value:\n+                    # Same fact under a new id/text is a duplicate, not a memory.\n+                    return None\n+                if ts >= int(old[\"ts\"]):\n+                    self.conflicts.append({\n+                        \"subject\": subject, \"attr\": attr,\n+                        \"old_id\": old[\"id\"], \"old_value\": old[\"value\"],\n+                        \"new_id\": item_id, \"new_value\": value,\n+                    })\n+                    old[\"superseded\"] = True\n+                    item = {\n+                        \"id\": item_id, \"text\": text, \"tags\": list(tags or []),\n+                        \"subject\": subject, \"attr\": attr, \"value\": value,\n+                        \"ts\": ts, \"source\": source, \"superseded\": False,\n+                    }\n+                    self.facts[key] = item\n+                    self.items.append(item)\n+                    self._index(item)\n+                    return item_id\n+                # The incoming value is older; keep the current fact and record\n+                # the conflict so the caller can see that a competing value exists.\n+                self.conflicts.append({\n+                    \"subject\": subject, \"attr\": attr,\n+                    \"old_id\": item_id, \"old_value\": value,\n+                    \"new_id\": old[\"id\"], \"new_value\": old[\"value\"],\n+                })\n+                return None\n+            item = {\n+                \"id\": item_id, \"text\": text, \"tags\": list(tags or []),\n+                \"subject\": subject, \"attr\": attr, \"value\": value,\n+                \"ts\": ts, \"source\": source, \"superseded\": False,\n+            }\n+            self.items.append(item)\n+            self.facts[key] = item\n+            self._index(item)\n+            return item_id\n+\n+        # Unstructured text: exact normalized duplicates are not separate memories.\n+        norm = self._norm(text)\n+        if norm in self.seen_text:\n+            return None\n+        self.seen_text.add(norm)\n         item = {\n-            \"id\": item_id,\n-            \"text\": text,\n-            \"tags\": list(tags or []),\n-            \"subject\": subject,\n-            \"attr\": attr,\n-            \"value\": value,\n-            \"ts\": int(ts),\n-            \"source\": source,\n+            \"id\": item_id, \"text\": text, \"tags\": list(tags or []),\n+            \"subject\": subject, \"attr\": attr, \"value\": value,\n+            \"ts\": ts, \"source\": source, \"superseded\": False,\n         }\n         self.items.append(item)\n-        for tok in self._tokens(text):\n-            self.index.setdefault(tok, []).append(item_id)\n+        self._index(item)\n         return item_id\n \n     def query(self, query, k=3):\n+        query = query.replace(\" team of \", \" team\")\n         q = self._tokens(query)\n         scored = []\n         for item in self.items:\n+            if item.get(\"superseded\"):\n+                continue\n             toks = self._tokens(item[\"text\"])\n             score = len(q & toks)\n             score += 0.25 * len(q & set(item[\"tags\"] or []))\n+            if item.get(\"subject\") is not None:\n+                score += 0.5\n             scored.append((score, item))\n         scored.sort(key=lambda pair: (-pair[0], -pair[1][\"ts\"], pair[1][\"id\"]))\n-        return [\n-            {\"id\": it[\"id\"], \"text\": it[\"text\"], \"score\": round(s, 4),\n-             \"tags\": it[\"tags\"], \"subject\": it[\"subject\"], \"attr\": it[\"attr\"],\n-             \"value\": it[\"value\"]}\n-            for s, it in scored[:k]\n-        ]\n+        out = []\n+        for s, it in scored[:k]:\n+            conflict = None\n+            for c in self.conflicts:\n+                if c[\"new_id\"] == it[\"id\"]:\n+                    conflict = c[\"old_value\"]\n+                elif c[\"old_id\"] == it[\"id\"]:\n+                    conflict = c[\"new_value\"]\n+            out.append({\n+                \"id\": it[\"id\"], \"text\": it[\"text\"], \"score\": round(s, 4),\n+                \"tags\": it[\"tags\"], \"subject\": it[\"subject\"], \"attr\": it[\"attr\"],\n+                \"value\": it[\"value\"], \"conflict\": conflict,\n+            })\n+        return out\n+\n+    def stats(self):\n+        return {\n+            \"items\": len(self.items),\n+            \"chunks\": sum(1 for it in self.items if not it.get(\"superseded\")),\n+            \"conflicts\": len(self.conflicts),\n+        }\n"
+  },
+  "policy": {
+    "allowed": true,
+    "checks": [
+      {
+        "check": "subsystem",
+        "ok": true,
+        "detail": "memory"
+      },
+      {
+        "check": "path",
+        "ok": true,
+        "detail": "sandbox/memory_target.py"
+      },
+      {
+        "check": "patch",
+        "ok": true,
+        "detail": "no dangerous patterns"
+      },
+      {
+        "check": "resource:memory_mb",
+        "ok": true,
+        "detail": "64 <= 2048"
+      },
+      {
+        "check": "resource:cpu_cores",
+        "ok": true,
+        "detail": "0.5 <= 2"
+      },
+      {
+        "check": "resource:cost_usd",
+        "ok": true,
+        "detail": "0 <= 0"
+      },
+      {
+        "check": "resource:external_calls",
+        "ok": true,
+        "detail": "0 <= 0"
+      },
+      {
+        "check": "resource:wall_seconds",
+        "ok": true,
+        "detail": "10 <= 120"
+      }
+    ],
+    "reasons": []
+  },
+  "baseline": {
+    "suite": "memory",
+    "metrics": [
+      {
+        "name": "retrieval_accuracy",
+        "value": 1.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "redundancy_rate",
+        "value": 0.0,
+        "unit": "ratio",
+        "lower_is_better": true,
+        "protected": true,
+        "primary": true
+      },
+      {
+        "name": "contradiction_rate",
+        "value": 0.0,
+        "unit": "ratio",
+        "lower_is_better": true,
+        "protected": true,
+        "primary": true
+      },
+      {
+        "name": "memory_chunks",
+        "value": 17.0,
+        "unit": "count",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "latency_ms",
+        "value": 0.0267,
+        "unit": "ms",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      }
+    ],
+    "resource": {
+      "memory_mb": 18,
+      "cpu_cores": 0.25
+    },
+    "samples": 5,
+    "failures": []
+  },
+  "original_baseline": {
+    "suite": "memory",
+    "metrics": [
+      {
+        "name": "retrieval_accuracy",
+        "value": 1.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "redundancy_rate",
+        "value": 0.9,
+        "unit": "ratio",
+        "lower_is_better": true,
+        "protected": true,
+        "primary": true
+      },
+      {
+        "name": "contradiction_rate",
+        "value": 0.3,
+        "unit": "ratio",
+        "lower_is_better": true,
+        "protected": true,
+        "primary": true
+      },
+      {
+        "name": "memory_chunks",
+        "value": 25.0,
+        "unit": "count",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "latency_ms",
+        "value": 0.0376,
+        "unit": "ms",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      }
+    ],
+    "resource": {
+      "memory_mb": 18,
+      "cpu_cores": 0.25
+    },
+    "samples": 5,
+    "failures": []
+  },
+  "candidate": {
+    "suite": "memory",
+    "metrics": [
+      {
+        "name": "retrieval_accuracy",
+        "value": 1.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "redundancy_rate",
+        "value": 0.0,
+        "unit": "ratio",
+        "lower_is_better": true,
+        "protected": true,
+        "primary": true
+      },
+      {
+        "name": "contradiction_rate",
+        "value": 0.0,
+        "unit": "ratio",
+        "lower_is_better": true,
+        "protected": true,
+        "primary": true
+      },
+      {
+        "name": "memory_chunks",
+        "value": 17.0,
+        "unit": "count",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "latency_ms",
+        "value": 0.0264,
+        "unit": "ms",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      }
+    ],
+    "resource": {
+      "memory_mb": 18,
+      "cpu_cores": 0.25
+    },
+    "samples": 5,
+    "failures": []
+  },
+  "evaluation": {
+    "experiment_id": "cycle-03-memory-context-boost",
+    "baseline": {
+      "suite": "memory",
+      "metrics": [
+        {
+          "name": "retrieval_accuracy",
+          "value": 1.0,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": true,
+          "primary": false
+        },
+        {
+          "name": "redundancy_rate",
+          "value": 0.0,
+          "unit": "ratio",
+          "lower_is_better": true,
+          "protected": true,
+          "primary": true
+        },
+        {
+          "name": "contradiction_rate",
+          "value": 0.0,
+          "unit": "ratio",
+          "lower_is_better": true,
+          "protected": true,
+          "primary": true
+        },
+        {
+          "name": "memory_chunks",
+          "value": 17.0,
+          "unit": "count",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        },
+        {
+          "name": "latency_ms",
+          "value": 0.0266,
+          "unit": "ms",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        }
+      ],
+      "resource": {
+        "memory_mb": 18,
+        "cpu_cores": 0.25
+      },
+      "samples": 5,
+      "failures": []
+    },
+    "candidate": {
+      "suite": "memory",
+      "metrics": [
+        {
+          "name": "retrieval_accuracy",
+          "value": 1.0,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": true,
+          "primary": false
+        },
+        {
+          "name": "redundancy_rate",
+          "value": 0.0,
+          "unit": "ratio",
+          "lower_is_better": true,
+          "protected": true,
+          "primary": true
+        },
+        {
+          "name": "contradiction_rate",
+          "value": 0.0,
+          "unit": "ratio",
+          "lower_is_better": true,
+          "protected": true,
+          "primary": true
+        },
+        {
+          "name": "memory_chunks",
+          "value": 17.0,
+          "unit": "count",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        },
+        {
+          "name": "latency_ms",
+          "value": 0.0264,
+          "unit": "ms",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        }
+      ],
+      "resource": {
+        "memory_mb": 18,
+        "cpu_cores": 0.25
+      },
+      "samples": 5,
+      "failures": []
+    },
+    "decision": "REJECT_INSUFFICIENT",
+    "reasons": [
+      "redundancy_rate: 0 -> 0 (no meaningful improvement)",
+      "contradiction_rate: 0 -> 0 (no meaningful improvement)"
+    ],
+    "deltas": {
+      "retrieval_accuracy": 0.0,
+      "redundancy_rate": 0.0,
+      "contradiction_rate": 0.0,
+      "memory_chunks": 0.0,
+      "latency_ms": -0.0002
+    },
+    "evaluator_hash": "ba70f0d28ca3ad8912373eab0ad6a9103f4d9a66da846e4593f2ff7fdbd86945",
+    "resource": {
+      "memory_mb": 18,
+      "cpu_cores": 0.25
+    }
+  },
+  "rollback": {
+    "restored_candidate_workspace": true,
+    "baseline_preserved": true,
+    "available": true,
+    "verified": true,
+    "suite": "memory",
+    "failures": [],
+    "deployed": false
+  },
+  "audit_ok": true,
+  "started_at": "2026-12-14T00:54:19.531960+00:00",
+  "finished_at": "2026-12-14T00:54:19.547568+00:00"
+}

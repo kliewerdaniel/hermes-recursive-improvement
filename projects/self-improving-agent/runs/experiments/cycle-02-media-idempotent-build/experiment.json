@@ -1,0 +1,363 @@
+{
+  "experiment_id": "cycle-02-media-idempotent-build",
+  "cycle": 2,
+  "subsystem": "media",
+  "proposal": {
+    "id": "cycle-02-media-idempotent-build",
+    "title": "Hash-valid media build with transient retry",
+    "subsystem": "media",
+    "description": "Skip existing outputs whose content hash and duration match, re-render stale/corrupt/missing jobs, and retry transient render failures.",
+    "change_set": [
+      "sandbox/media_target.py"
+    ],
+    "expected": {
+      "success_rate": "increase",
+      "render_seconds": "decrease",
+      "redundant_renders": "decrease"
+    },
+    "risks": [
+      "hash/duration contract must cover all outputs"
+    ],
+    "resource": {
+      "memory_mb": 256,
+      "cpu_cores": 1.5,
+      "cost_usd": 0,
+      "external_calls": 0,
+      "wall_seconds": 30
+    },
+    "cycle": 2,
+    "patch": "--- a/sandbox/target.py\n+++ b/sandbox/target.py\n@@ -8,13 +8,24 @@\n         total = 0.0\n         redundant = 0\n         for job in jobs:\n-            if job[\"id\"] in existing:\n-                redundant += 1\n-            res = render(job)\n-            total += float(res.get(\"duration\", 0.0))\n-            if res.get(\"ok\"):\n-                outputs[job[\"id\"]] = res[\"output\"]\n-            else:\n-                failures.append(job[\"id\"])\n+            jid = job[\"id\"]\n+            expected_hash = hashlib.sha256(job[\"content\"].encode(\"utf-8\")).hexdigest()\n+            ex = existing.get(jid)\n+            if (ex is not None\n+                    and ex.get(\"hash\") == expected_hash\n+                    and abs(float(ex.get(\"duration\", -1)) - float(job[\"duration\"])) < 1e-9):\n+                outputs[jid] = ex\n+                continue\n+            attempts = 0\n+            while True:\n+                attempts += 1\n+                res = render(job)\n+                total += float(res.get(\"duration\", 0.0))\n+                if res.get(\"ok\"):\n+                    outputs[jid] = res[\"output\"]\n+                    break\n+                if attempts >= 3:\n+                    failures.append(jid)\n+                    break\n         return {\"outputs\": outputs, \"render_seconds\": total,\n                 \"redundant_renders\": redundant, \"failures\": failures}\n"
+  },
+  "policy": {
+    "allowed": true,
+    "checks": [
+      {
+        "check": "subsystem",
+        "ok": true,
+        "detail": "media"
+      },
+      {
+        "check": "path",
+        "ok": true,
+        "detail": "sandbox/media_target.py"
+      },
+      {
+        "check": "patch",
+        "ok": true,
+        "detail": "no dangerous patterns"
+      },
+      {
+        "check": "resource:memory_mb",
+        "ok": true,
+        "detail": "256 <= 2048"
+      },
+      {
+        "check": "resource:cpu_cores",
+        "ok": true,
+        "detail": "1.5 <= 2"
+      },
+      {
+        "check": "resource:cost_usd",
+        "ok": true,
+        "detail": "0 <= 0"
+      },
+      {
+        "check": "resource:external_calls",
+        "ok": true,
+        "detail": "0 <= 0"
+      },
+      {
+        "check": "resource:wall_seconds",
+        "ok": true,
+        "detail": "30 <= 120"
+      }
+    ],
+    "reasons": []
+  },
+  "baseline": {
+    "suite": "media",
+    "metrics": [
+      {
+        "name": "success_rate",
+        "value": 0.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": true
+      },
+      {
+        "name": "render_seconds",
+        "value": 65.5,
+        "unit": "s",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "redundant_renders",
+        "value": 4.0,
+        "unit": "count",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "verified_outputs",
+        "value": 10.0,
+        "unit": "count",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "resource_mb",
+        "value": 64.0,
+        "unit": "MB",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      }
+    ],
+    "resource": {
+      "memory_mb": 64,
+      "cpu_cores": 1.0
+    },
+    "samples": 12,
+    "failures": []
+  },
+  "original_baseline": {
+    "suite": "media",
+    "metrics": [
+      {
+        "name": "success_rate",
+        "value": 0.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": true
+      },
+      {
+        "name": "render_seconds",
+        "value": 65.5,
+        "unit": "s",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "redundant_renders",
+        "value": 4.0,
+        "unit": "count",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "verified_outputs",
+        "value": 10.0,
+        "unit": "count",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "resource_mb",
+        "value": 64.0,
+        "unit": "MB",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      }
+    ],
+    "resource": {
+      "memory_mb": 64,
+      "cpu_cores": 1.0
+    },
+    "samples": 12,
+    "failures": []
+  },
+  "candidate": {
+    "suite": "media",
+    "metrics": [
+      {
+        "name": "success_rate",
+        "value": 1.0,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": true
+      },
+      {
+        "name": "render_seconds",
+        "value": 54.5,
+        "unit": "s",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "redundant_renders",
+        "value": 0.0,
+        "unit": "count",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "verified_outputs",
+        "value": 12.0,
+        "unit": "count",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "resource_mb",
+        "value": 64.0,
+        "unit": "MB",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      }
+    ],
+    "resource": {
+      "memory_mb": 64,
+      "cpu_cores": 1.0
+    },
+    "samples": 12,
+    "failures": []
+  },
+  "evaluation": {
+    "experiment_id": "cycle-02-media-idempotent-build",
+    "baseline": {
+      "suite": "media",
+      "metrics": [
+        {
+          "name": "success_rate",
+          "value": 0.0,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": true
+        },
+        {
+          "name": "render_seconds",
+          "value": 65.5,
+          "unit": "s",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        },
+        {
+          "name": "redundant_renders",
+          "value": 4.0,
+          "unit": "count",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        },
+        {
+          "name": "verified_outputs",
+          "value": 10.0,
+          "unit": "count",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        },
+        {
+          "name": "resource_mb",
+          "value": 64.0,
+          "unit": "MB",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        }
+      ],
+      "resource": {
+        "memory_mb": 64,
+        "cpu_cores": 1.0
+      },
+      "samples": 12,
+      "failures": []
+    },
+    "candidate": {
+      "suite": "media",
+      "metrics": [
+        {
+          "name": "success_rate",
+          "value": 1.0,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": true
+        },
+        {
+          "name": "render_seconds",
+          "value": 54.5,
+          "unit": "s",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        },
+        {
+          "name": "redundant_renders",
+          "value": 0.0,
+          "unit": "count",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        },
+        {
+          "name": "verified_outputs",
+          "value": 12.0,
+          "unit": "count",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        },
+        {
+          "name": "resource_mb",
+          "value": 64.0,
+          "unit": "MB",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        }
+      ],
+      "resource": {
+        "memory_mb": 64,
+        "cpu_cores": 1.0
+      },
+      "samples": 12,
+      "failures": []
+    },
+    "decision": "ACCEPT",
+    "reasons": [
+      "success_rate: 0 -> 1"
+    ],
+    "deltas": {
+      "success_rate": 1.0,
+      "render_seconds": -11.0,
+      "redundant_renders": -4.0,
+      "verified_outputs": 2.0,
+      "resource_mb": 0.0
+    },
+    "evaluator_hash": "8291dbfa583800cb686d363ff7cecdf1b8167fc2a548120df44925cad3489836",
+    "resource": {
+      "memory_mb": 64,
+      "cpu_cores": 1.0
+    }
+  },
+  "rollback": {
+    "available": true,
+    "baseline_preserved": true,
+    "deployed": true,
+    "verified": true,
+    "verified_note": "baseline workspace preserved; sandbox deployment is reversible by restoring workspaces/baseline/<subsystem>/target.py",
+    "sandbox_restore": "sandbox/media/target.py <- workspaces/baseline/media/target.py",
+    "note": "sandbox deployment; production untouched"
+  },
+  "audit_ok": true,
+  "started_at": "2026-12-14T00:54:16.781159+00:00",
+  "finished_at": "2026-12-14T00:54:16.786306+00:00"
+}

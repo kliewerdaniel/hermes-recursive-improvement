@@ -1,0 +1,59 @@
+{
+  "suite": "reasoning",
+  "metrics": [
+    {
+      "name": "completion_rate",
+      "value": 0.05,
+      "unit": "ratio",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": true
+    },
+    {
+      "name": "plan_validity",
+      "value": 0.05,
+      "unit": "ratio",
+      "lower_is_better": false,
+      "protected": true,
+      "primary": false
+    },
+    {
+      "name": "invalid_plans",
+      "value": 0.35,
+      "unit": "ratio",
+      "lower_is_better": true,
+      "protected": true,
+      "primary": false
+    },
+    {
+      "name": "avg_steps",
+      "value": 1.6,
+      "unit": "count",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    },
+    {
+      "name": "avg_time_ms",
+      "value": 0.0007,
+      "unit": "ms",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    },
+    {
+      "name": "resource_mb",
+      "value": 24,
+      "unit": "MB",
+      "lower_is_better": false,
+      "protected": false,
+      "primary": false
+    }
+  ],
+  "resource": {
+    "memory_mb": 24,
+    "cpu_cores": 0.5
+  },
+  "samples": 100,
+  "failures": []
+}

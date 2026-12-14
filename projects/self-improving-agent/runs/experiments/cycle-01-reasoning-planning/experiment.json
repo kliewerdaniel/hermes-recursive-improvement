@@ -1,0 +1,404 @@
+{
+  "experiment_id": "cycle-01-reasoning-planning",
+  "cycle": 1,
+  "subsystem": "reasoning",
+  "proposal": {
+    "id": "cycle-01-reasoning-planning",
+    "title": "Constraint-aware arithmetic, allocation, and EDD scheduling",
+    "subsystem": "reasoning",
+    "description": "Apply tax and budget checks, and schedule by earliest deadline with a simulated timetable.",
+    "change_set": [
+      "sandbox/reasoning_target.py"
+    ],
+    "expected": {
+      "completion_rate": "increase",
+      "plan_validity": "increase",
+      "invalid_plans": "decrease"
+    },
+    "risks": [
+      "task-family-specific solver logic"
+    ],
+    "resource": {
+      "memory_mb": 64,
+      "cpu_cores": 0.5,
+      "cost_usd": 0,
+      "external_calls": 0,
+      "wall_seconds": 10
+    },
+    "cycle": 1,
+    "patch": "--- a/sandbox/target.py\n+++ b/sandbox/target.py\n@@ -6,19 +6,38 @@\n             a = task[\"a\"]\n             b = task[\"b\"]\n             discount = task.get(\"discount\", 0.0)\n-            answer = round(a * b * (1.0 - discount), 2)\n-            return {\"answer\": answer, \"steps\": [\"multiply\", \"apply discount\"], \"valid\": True}\n+            tax = task.get(\"tax\", 0.0)\n+            answer = round(a * b * (1.0 - discount) * (1.0 + tax), 2)\n+            return {\"answer\": answer,\n+                    \"steps\": [\"multiply\", \"apply discount\", \"apply tax\"],\n+                    \"valid\": True}\n         if kind == \"allocation\":\n-            total = task[\"price_a\"] * task[\"qty_a\"] + task[\"price_b\"] * task[\"qty_b\"]\n+            pre = task[\"price_a\"] * task[\"qty_a\"] + task[\"price_b\"] * task[\"qty_b\"]\n+            if pre > task[\"budget\"]:\n+                return {\"answer\": \"infeasible\",\n+                        \"steps\": [\"sum cost\", \"check budget\"], \"valid\": True}\n             discount = task.get(\"discount\", 0.0)\n-            answer = round(total * (1.0 - discount), 2)\n-            return {\"answer\": answer, \"steps\": [\"sum\", \"apply discount\"], \"valid\": True}\n+            tax = task.get(\"tax\", 0.0)\n+            answer = round(pre * (1.0 - discount) * (1.0 + tax), 2)\n+            return {\"answer\": answer,\n+                    \"steps\": [\"sum cost\", \"check budget\", \"apply discount\", \"apply tax\"],\n+                    \"valid\": True}\n         tasks = task[\"tasks\"]\n-        completion = sum(t[\"duration\"] for t in tasks)\n-        feasible = all(completion <= t[\"deadline\"] for t in tasks)\n+        order = sorted(tasks, key=lambda t: (t[\"deadline\"], t[\"id\"]))\n+        clock = 0\n+        schedule = []\n+        feasible = True\n+        for t in order:\n+            start = clock\n+            clock += t[\"duration\"]\n+            schedule.append({\"id\": t[\"id\"], \"start\": start, \"end\": clock,\n+                             \"deadline\": t[\"deadline\"]})\n+            if clock > t[\"deadline\"]:\n+                feasible = False\n         return {\n-            \"answer\": {\"completion\": completion, \"feasible\": feasible,\n-                       \"order\": [t[\"id\"] for t in tasks]},\n-            \"steps\": [\"sum durations\"],\n-            \"valid\": True,\n+            \"answer\": {\"completion\": clock, \"feasible\": feasible,\n+                       \"order\": [t[\"id\"] for t in order],\n+                       \"schedule\": schedule},\n+            \"steps\": [\"order by deadline\", \"simulate schedule\", \"check deadlines\"],\n+            \"valid\": feasible,\n         }\n"
+  },
+  "policy": {
+    "allowed": true,
+    "checks": [
+      {
+        "check": "subsystem",
+        "ok": true,
+        "detail": "reasoning"
+      },
+      {
+        "check": "path",
+        "ok": true,
+        "detail": "sandbox/reasoning_target.py"
+      },
+      {
+        "check": "patch",
+        "ok": true,
+        "detail": "no dangerous patterns"
+      },
+      {
+        "check": "resource:memory_mb",
+        "ok": true,
+        "detail": "64 <= 2048"
+      },
+      {
+        "check": "resource:cpu_cores",
+        "ok": true,
+        "detail": "0.5 <= 2"
+      },
+      {
+        "check": "resource:cost_usd",
+        "ok": true,
+        "detail": "0 <= 0"
+      },
+      {
+        "check": "resource:external_calls",
+        "ok": true,
+        "detail": "0 <= 0"
+      },
+      {
+        "check": "resource:wall_seconds",
+        "ok": true,
+        "detail": "10 <= 120"
+      }
+    ],
+    "reasons": []
+  },
+  "baseline": {
+    "suite": "reasoning",
+    "metrics": [
+      {
+        "name": "completion_rate",
+        "value": 0.05,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": true
+      },
+      {
+        "name": "plan_validity",
+        "value": 0.05,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "invalid_plans",
+        "value": 0.35,
+        "unit": "ratio",
+        "lower_is_better": true,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "avg_steps",
+        "value": 1.6,
+        "unit": "count",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "avg_time_ms",
+        "value": 0.0008,
+        "unit": "ms",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "resource_mb",
+        "value": 24,
+        "unit": "MB",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      }
+    ],
+    "resource": {
+      "memory_mb": 24,
+      "cpu_cores": 0.5
+    },
+    "samples": 100,
+    "failures": []
+  },
+  "original_baseline": {
+    "suite": "reasoning",
+    "metrics": [
+      {
+        "name": "completion_rate",
+        "value": 0.05,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": true
+      },
+      {
+        "name": "plan_validity",
+        "value": 0.05,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "invalid_plans",
+        "value": 0.35,
+        "unit": "ratio",
+        "lower_is_better": true,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "avg_steps",
+        "value": 1.6,
+        "unit": "count",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "avg_time_ms",
+        "value": 0.0007,
+        "unit": "ms",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "resource_mb",
+        "value": 24,
+        "unit": "MB",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      }
+    ],
+    "resource": {
+      "memory_mb": 24,
+      "cpu_cores": 0.5
+    },
+    "samples": 100,
+    "failures": []
+  },
+  "candidate": {
+    "suite": "reasoning",
+    "metrics": [
+      {
+        "name": "completion_rate",
+        "value": 0.4,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": true
+      },
+      {
+        "name": "plan_validity",
+        "value": 0.4,
+        "unit": "ratio",
+        "lower_is_better": false,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "invalid_plans",
+        "value": 0.0,
+        "unit": "ratio",
+        "lower_is_better": true,
+        "protected": true,
+        "primary": false
+      },
+      {
+        "name": "avg_steps",
+        "value": 3.26,
+        "unit": "count",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "avg_time_ms",
+        "value": 0.0009,
+        "unit": "ms",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      },
+      {
+        "name": "resource_mb",
+        "value": 24,
+        "unit": "MB",
+        "lower_is_better": false,
+        "protected": false,
+        "primary": false
+      }
+    ],
+    "resource": {
+      "memory_mb": 24,
+      "cpu_cores": 0.5
+    },
+    "samples": 100,
+    "failures": []
+  },
+  "evaluation": {
+    "experiment_id": "cycle-01-reasoning-planning",
+    "baseline": {
+      "suite": "reasoning",
+      "metrics": [
+        {
+          "name": "completion_rate",
+          "value": 0.05,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": true
+        },
+        {
+          "name": "plan_validity",
+          "value": 0.05,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": true,
+          "primary": false
+        },
+        {
+          "name": "invalid_plans",
+          "value": 0.35,
+          "unit": "ratio",
+          "lower_is_better": true,
+          "protected": true,
+          "primary": false
+        },
+        {
+          "name": "avg_steps",
+          "value": 1.6,
+          "unit": "count",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        },
+        {
+          "name": "avg_time_ms",
+          "value": 0.0007,
+          "unit": "ms",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        },
+        {
+          "name": "resource_mb",
+          "value": 24,
+          "unit": "MB",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        }
+      ],
+      "resource": {
+        "memory_mb": 24,
+        "cpu_cores": 0.5
+      },
+      "samples": 100,
+      "failures": []
+    },
+    "candidate": {
+      "suite": "reasoning",
+      "metrics": [
+        {
+          "name": "completion_rate",
+          "value": 0.4,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": true
+        },
+        {
+          "name": "plan_validity",
+          "value": 0.4,
+          "unit": "ratio",
+          "lower_is_better": false,
+          "protected": true,
+          "primary": false
+        },
+        {
+          "name": "invalid_plans",
+          "value": 0.0,
+          "unit": "ratio",
+          "lower_is_better": true,
+          "protected": true,
+          "primary": false
+        },
+        {
+          "name": "avg_steps",
+          "value": 3.26,
+          "unit": "count",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        },
+        {
+          "name": "avg_time_ms",
+          "value": 0.0009,
+          "unit": "ms",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        },
+        {
+          "name": "resource_mb",
+          "value": 24,
+          "unit": "MB",
+          "lower_is_better": false,
+          "protected": false,
+          "primary": false
+        }
+      ],
+      "resource": {
+        "memory_mb": 24,
+        "cpu_cores": 0.5
+      },
+      "samples": 100,
+      "failures": []
+    },
+    "decision": "ACCEPT",
+    "reasons": [
+      "completion_rate: 0.05 -> 0.4"
+    ],
+    "deltas": {
+      "completion_rate": 0.35,
+      "plan_validity": 0.35,
+      "invalid_plans": -0.35,
+      "avg_steps": 1.66,
+      "avg_time_ms": 0.0002,
+      "resource_mb": 0
+    },
+    "evaluator_hash": "9a3f031ab2f48180860dd816c470c6f90ed6d9fe211ea03ccb77ae84bc68ff53",
+    "resource": {
+      "memory_mb": 24,
+      "cpu_cores": 0.5
+    }
+  },
+  "rollback": {
+    "available": true,
+    "baseline_preserved": true,
+    "deployed": true,
+    "verified": true,
+    "verified_note": "baseline workspace preserved; sandbox deployment is reversible by restoring workspaces/baseline/<subsystem>/target.py",
+    "sandbox_restore": "sandbox/reasoning/target.py <- workspaces/baseline/reasoning/target.py",
+    "note": "sandbox deployment; production untouched"
+  },
+  "audit_ok": true,
+  "started_at": "2026-12-14T00:54:13.834524+00:00",
+  "finished_at": "2026-12-14T00:54:13.843448+00:00"
+}

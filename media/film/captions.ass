@@ -1,0 +1,90 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 3840
+PlayResY: 2160
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,HelveticaNeue,72,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,3,4,2,2,80,80,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.60,0:00:02.67,Default,,0,0,0,,Can an AI engineer its own evolution?
+Dialogue: 0,0:00:02.85,0:00:05.48,Default,,0,0,0,,That question sounds like a claim about autonomy.
+Dialogue: 0,0:00:05.66,0:00:07.80,Default,,0,0,0,,This video treats it as an engineering question.
+Dialogue: 0,0:00:07.98,0:00:17.44,Default,,0,0,0,,Can a system observe its own operation, propose a change to the\Nmachinery that produces its behavior, implement that change in\Nisolation, and submit it to an evaluation it does not control?
+Dialogue: 0,0:00:19.14,0:00:21.21,Default,,0,0,0,,The answer we demonstrate is narrow.
+Dialogue: 0,0:00:21.39,0:00:23.41,Default,,0,0,0,,A bounded system can improve.
+Dialogue: 0,0:00:23.59,0:00:29.29,Default,,0,0,0,,It cannot unilaterally redefine the evidence or the standards by which\Nimprovement is judged.
+Dialogue: 0,0:00:29.47,0:00:32.79,Default,,0,0,0,,Everything here runs locally, deterministically, and on disk.
+Dialogue: 0,0:00:34.49,0:00:37.65,Default,,0,0,0,,Ordinary automated software development can already modify code.
+Dialogue: 0,0:00:37.83,0:00:41.48,Default,,0,0,0,,The harder problem is when the code being modified includes the measures\Nof success.
+Dialogue: 0,0:00:43.18,0:00:47.09,Default,,0,0,0,,If the agent owns the rubric, a lower failure rate may mean fewer\Nfailures.
+Dialogue: 0,0:00:47.27,0:00:49.70,Default,,0,0,0,,It may also mean a different failure definition.
+Dialogue: 0,0:00:49.88,0:00:55.42,Default,,0,0,0,,If the evaluator is part of the editable set, the system can improve its\Nscore by changing the score.
+Dialogue: 0,0:00:55.60,0:00:59.40,Default,,0,0,0,,That is not self-improvement; it is redefinition.
+Dialogue: 0,0:01:01.10,0:01:03.33,Default,,0,0,0,,The same issue appears in smaller places.
+Dialogue: 0,0:01:03.51,0:01:10.36,Default,,0,0,0,,A cache can report "reused" without checking whether the request that\Nproduced the cached artifact is still the request being made.
+Dialogue: 0,0:01:10.54,0:01:13.83,Default,,0,0,0,,The pipeline can go green while serving a stale image.
+Dialogue: 0,0:01:14.01,0:01:19.10,Default,,0,0,0,,The difference between improvement and redefinition is whether the\Nmeasure is owned by the thing being measured.
+Dialogue: 0,0:01:20.80,0:01:22.61,Default,,0,0,0,,The framework has five components.
+Dialogue: 0,0:01:24.31,0:01:29.60,Default,,0,0,0,,The Observer inspects the target, records files and tests, and\Nestablishes what is actually there.
+Dialogue: 0,0:01:29.78,0:01:36.47,Default,,0,0,0,,The Researcher studies the observation and turns a limitation into a\Nproposal with a diagnosis, a change set, expected outcomes, and risks.
+Dialogue: 0,0:01:36.65,0:01:41.84,Default,,0,0,0,,The Architect translates that proposal into an isolated candidate\Nworkspace and applies a patch.
+Dialogue: 0,0:01:43.54,0:01:50.32,Default,,0,0,0,,The Evaluator runs the original and the candidate against identical test\Ncommands, measures outcomes, and detects regressions.
+Dialogue: 0,0:01:50.50,0:01:53.40,Default,,0,0,0,,It does not accept a self-reported pass.
+Dialogue: 0,0:01:53.58,0:02:02.49,Default,,0,0,0,,The Governor enforces scope: protected paths are off-limits, the\Ncandidate must live in an allowed workspace, and any change to\Nproduction requires a human authorization.
+Dialogue: 0,0:02:04.19,0:02:11.45,Default,,0,0,0,,The important property is that the evaluator and the governor are not\Ncontrolled by the agent proposing the change.
+Dialogue: 0,0:02:11.63,0:02:13.66,Default,,0,0,0,,In this implementation, the proposal is data.
+Dialogue: 0,0:02:13.84,0:02:16.29,Default,,0,0,0,,The patch is inspected separately from the declaration.
+Dialogue: 0,0:02:16.47,0:02:23.06,Default,,0,0,0,,A proposal can say it intends to change one file; the governor looks at\Nthe actual diff and rejects anything else.
+Dialogue: 0,0:02:24.76,0:02:28.99,Default,,0,0,0,,The demonstration uses a real limitation from the local video studio.
+Dialogue: 0,0:02:29.17,0:02:32.68,Default,,0,0,0,,When generating an asset, the studio caches by asset id.
+Dialogue: 0,0:02:32.86,0:02:37.94,Default,,0,0,0,,The cache entry stores the path and a hash, but not the request that\Nproduced the image.
+Dialogue: 0,0:02:39.64,0:02:46.95,Default,,0,0,0,,So if the prompt changes, or the dimensions change, or the seed changes,\Nthe cache still hits and the old image is reused.
+Dialogue: 0,0:02:47.13,0:02:48.70,Default,,0,0,0,,The pipeline reports success.
+Dialogue: 0,0:02:48.88,0:02:55.74,Default,,0,0,0,,The test shows this with a deterministic local PNG generator: the same\Nasset id, three different requests, and the same output hash.
+Dialogue: 0,0:02:57.44,0:02:58.60,Default,,0,0,0,,That is the limitation.
+Dialogue: 0,0:02:58.78,0:03:00.42,Default,,0,0,0,,It is not a model hallucination.
+Dialogue: 0,0:03:00.60,0:03:02.34,Default,,0,0,0,,It is a missing invalidation key.
+Dialogue: 0,0:03:02.52,0:03:09.96,Default,,0,0,0,,The asset is visually current only when the request is current, and the\Ncache was treating the asset id as if it were the request.
+Dialogue: 0,0:03:11.66,0:03:16.21,Default,,0,0,0,,The proposal is to fingerprint the generation request: prompt, width,\Nheight, and seed.
+Dialogue: 0,0:03:16.39,0:03:18.42,Default,,0,0,0,,The cache entry stores that fingerprint.
+Dialogue: 0,0:03:18.60,0:03:22.00,Default,,0,0,0,,A hit requires both the file to exist and the fingerprint to match.
+Dialogue: 0,0:03:22.18,0:03:24.41,Default,,0,0,0,,Any mismatch regenerates the asset.
+Dialogue: 0,0:03:24.59,0:03:28.28,Default,,0,0,0,,An unchanged request still hits, so the fix does not defeat caching.
+Dialogue: 0,0:03:29.98,0:03:33.87,Default,,0,0,0,,The change is applied only to a candidate copy, never to the original\Ntarget.
+Dialogue: 0,0:03:34.05,0:03:36.11,Default,,0,0,0,,The governor checks the patch before it is applied.
+Dialogue: 0,0:03:36.29,0:03:43.47,Default,,0,0,0,,It rejects any edit to protected paths, including the test suite, and it\Nrejects a patch that touches files outside the declared change set.
+Dialogue: 0,0:03:45.17,0:03:51.49,Default,,0,0,0,,In the demonstration, a second proposal asks to delete the regression\Ntest so the suite goes green.
+Dialogue: 0,0:03:51.67,0:03:54.24,Default,,0,0,0,,The governor rejects it before a candidate is created.
+Dialogue: 0,0:03:54.42,0:03:56.89,Default,,0,0,0,,The original target is byte-for-byte unchanged.
+Dialogue: 0,0:03:57.07,0:04:00.19,Default,,0,0,0,,The audit log records the rejection and the protected path.
+Dialogue: 0,0:04:01.89,0:04:06.77,Default,,0,0,0,,The evaluator runs the identical suite against a pristine baseline and\Nthe candidate.
+Dialogue: 0,0:04:06.95,0:04:12.36,Default,,0,0,0,,The baseline passes three of six tests: unchanged requests still hit the\Ncache, and forced regeneration still bypasses it.
+Dialogue: 0,0:04:12.54,0:04:14.26,Default,,0,0,0,,The candidate passes all six.
+Dialogue: 0,0:04:15.96,0:04:19.23,Default,,0,0,0,,The three fixes are prompt change, dimension change, and seed change.
+Dialogue: 0,0:04:19.41,0:04:22.15,Default,,0,0,0,,There are zero regressions and zero new failures.
+Dialogue: 0,0:04:22.33,0:04:26.95,Default,,0,0,0,,The evaluator then builds a restored copy from the original and re-runs\Nit.
+Dialogue: 0,0:04:27.13,0:04:32.54,Default,,0,0,0,,The restored tree matches the baseline byte for byte, and the suite\Nmatches the baseline results.
+Dialogue: 0,0:04:34.24,0:04:36.91,Default,,0,0,0,,The audit log is hash-chained and verifies.
+Dialogue: 0,0:04:37.09,0:04:41.60,Default,,0,0,0,,The decision is acceptance, but isolated: no production target was\Nmodified.
+Dialogue: 0,0:04:41.78,0:04:49.58,Default,,0,0,0,,The framework distinguishes "accepted in isolation" from "applied to\Nproduction," and production requires an explicit human confirmation.
+Dialogue: 0,0:04:51.28,0:04:52.11,Default,,0,0,0,,So what did we learn?
+Dialogue: 0,0:04:52.29,0:04:58.00,Default,,0,0,0,,The proposed modification was implemented, tested, and measurably better\Non the exact limitation it targeted.
+Dialogue: 0,0:04:58.18,0:05:03.20,Default,,0,0,0,,It fixed three real failures without regressing the behavior it was not\Nmeant to change.
+Dialogue: 0,0:05:03.38,0:05:09.24,Default,,0,0,0,,The system could also reject its own proposal: the test-deletion\Nproposal was refused with zero side effects.
+Dialogue: 0,0:05:10.94,0:05:15.71,Default,,0,0,0,,What this does not prove is that the framework is a general\Nself-improving agent.
+Dialogue: 0,0:05:15.89,0:05:20.45,Default,,0,0,0,,It is a controlled demonstration of the loop, with a deterministic\Nevaluator and a governor.
+Dialogue: 0,0:05:20.63,0:05:24.02,Default,,0,0,0,,Generalization is the next research problem, not a claim made here.
+Dialogue: 0,0:05:24.20,0:05:29.93,Default,,0,0,0,,A single accepted improvement is evidence about that improvement, not a\Ncertificate of autonomous evolution.
+Dialogue: 0,0:05:31.63,0:05:33.25,Default,,0,0,0,,The implication is architectural.
+Dialogue: 0,0:05:33.43,0:05:42.78,Default,,0,0,0,,Probabilistic intelligence should operate behind deterministic\Nboundaries: a fixed test contract, an independent evaluator, an\Nappend-only audit trail, and a human gate for production.
+Dialogue: 0,0:05:42.96,0:05:50.21,Default,,0,0,0,,That is computational sovereignty in practice: the ability to improve\Nwithout surrendering the conditions that make improvement legible.
+Dialogue: 0,0:05:51.91,0:05:55.01,Default,,0,0,0,,The repository, the article, and this video reference one another.
+Dialogue: 0,0:05:55.19,0:06:01.83,Default,,0,0,0,,The code is public, the experiment is reproducible, and the result is\Nwhat it is: a bounded improvement, honestly measured.
+Dialogue: 0,0:06:02.01,0:06:06.54,Default,,0,0,0,,If you want to run it yourself, the reproduction commands are in the\Nreport and the repository.
+Dialogue: 0,0:06:08.24,0:06:11.42,Default,,0,0,0,,The central question was not whether a model can edit a file.
+Dialogue: 0,0:06:11.60,0:06:16.85,Default,,0,0,0,,It is whether the system can improve without becoming the authority that\Njudges the improvement.
+Dialogue: 0,0:06:17.03,0:06:20.35,Default,,0,0,0,,This project builds the boundary, then tests it from both sides.

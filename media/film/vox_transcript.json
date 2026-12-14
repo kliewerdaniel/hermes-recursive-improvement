@@ -1,0 +1,752 @@
+[
+  {
+    "start": 0.0,
+    "end": 2.72,
+    "text": "Can an AI engineer its own evolution?"
+  },
+  {
+    "start": 2.72,
+    "end": 5.56,
+    "text": "That question sounds like a claim about autonomy."
+  },
+  {
+    "start": 5.56,
+    "end": 7.88,
+    "text": "This video treats it as an engineering question."
+  },
+  {
+    "start": 7.88,
+    "end": 10.44,
+    "text": "Can a system observe its own operation,"
+  },
+  {
+    "start": 10.44,
+    "end": 13.56,
+    "text": "propose a change to the machinery that produces its behavior,"
+  },
+  {
+    "start": 13.56,
+    "end": 15.16,
+    "text": "implement that change in isolation,"
+  },
+  {
+    "start": 15.16,
+    "end": 18.36,
+    "text": "and submit it to an evaluation that does not control?"
+  },
+  {
+    "start": 18.36,
+    "end": 21.32,
+    "text": "The answer we demonstrate is narrow."
+  },
+  {
+    "start": 21.32,
+    "end": 23.52,
+    "text": "A bounded system can improve."
+  },
+  {
+    "start": 23.52,
+    "end": 26.0,
+    "text": "It cannot unilaterally redefine"
+  },
+  {
+    "start": 26.0,
+    "end": 29.4,
+    "text": "the evidence or the standards by which improvement is judged."
+  },
+  {
+    "start": 29.4,
+    "end": 34.4,
+    "text": "Everything here runs locally, deterministically, and on disk."
+  },
+  {
+    "start": 34.4,
+    "end": 36.2,
+    "text": "Ordinary automated software development"
+  },
+  {
+    "start": 36.2,
+    "end": 37.76,
+    "text": "can already modify code."
+  },
+  {
+    "start": 37.76,
+    "end": 39.92,
+    "text": "The harder problem is when the code being modified"
+  },
+  {
+    "start": 39.92,
+    "end": 43.12,
+    "text": "includes the measures of success."
+  },
+  {
+    "start": 43.12,
+    "end": 45.72,
+    "text": "If the agent owns the rubric, a lower failure rate"
+  },
+  {
+    "start": 45.72,
+    "end": 47.92,
+    "text": "may mean fewer failures, it may also"
+  },
+  {
+    "start": 47.92,
+    "end": 49.8,
+    "text": "mean a different failure definition."
+  },
+  {
+    "start": 49.8,
+    "end": 52.44,
+    "text": "If the evaluator is part of the editable set,"
+  },
+  {
+    "start": 52.44,
+    "end": 55.52,
+    "text": "the system can improve its score by changing the score."
+  },
+  {
+    "start": 55.52,
+    "end": 57.44,
+    "text": "That is not self-improvement."
+  },
+  {
+    "start": 57.44,
+    "end": 61.08,
+    "text": "It is redefinition."
+  },
+  {
+    "start": 61.08,
+    "end": 63.44,
+    "text": "The same issue appears in smaller places."
+  },
+  {
+    "start": 63.44,
+    "end": 65.8,
+    "text": "A cache can report reused without checking"
+  },
+  {
+    "start": 65.8,
+    "end": 68.52,
+    "text": "whether the request that produced the cached artifact"
+  },
+  {
+    "start": 68.52,
+    "end": 70.48,
+    "text": "is still the request being made."
+  },
+  {
+    "start": 70.48,
+    "end": 73.92,
+    "text": "The pipeline can go green while serving a stale image."
+  },
+  {
+    "start": 73.92,
+    "end": 76.08,
+    "text": "The difference between improvement and redefinition"
+  },
+  {
+    "start": 76.08,
+    "end": 80.72,
+    "text": "is whether the measure is owned by the thing being measured."
+  },
+  {
+    "start": 80.72,
+    "end": 84.24,
+    "text": "The framework has five components."
+  },
+  {
+    "start": 84.24,
+    "end": 87.28,
+    "text": "The observer inspects the target records files"
+  },
+  {
+    "start": 87.28,
+    "end": 89.72,
+    "text": "and tests and establishes what is actually there."
+  },
+  {
+    "start": 89.72,
+    "end": 91.6,
+    "text": "The researcher studies the observation"
+  },
+  {
+    "start": 91.6,
+    "end": 94.44,
+    "text": "and turns a limitation into a proposal with a diagnosis,"
+  },
+  {
+    "start": 94.44,
+    "end": 96.6,
+    "text": "a change set, expected outcomes, and risks."
+  },
+  {
+    "start": 96.6,
+    "end": 98.52,
+    "text": "The architect translates that proposal"
+  },
+  {
+    "start": 98.52,
+    "end": 103.48,
+    "text": "into an isolated candidate workspace and applies a patch."
+  },
+  {
+    "start": 103.48,
+    "end": 106.4,
+    "text": "The evaluator runs the original, and the candidate"
+  },
+  {
+    "start": 106.4,
+    "end": 109.08,
+    "text": "against identical test commands, measures, outcomes,"
+  },
+  {
+    "start": 109.08,
+    "end": 110.44,
+    "text": "and detects regressions."
+  },
+  {
+    "start": 110.44,
+    "end": 113.56,
+    "text": "It does not accept a self-reported path."
+  },
+  {
+    "start": 113.56,
+    "end": 116.04,
+    "text": "The governor and forces scope protected paths"
+  },
+  {
+    "start": 116.04,
+    "end": 116.92,
+    "text": "are off limits."
+  },
+  {
+    "start": 116.92,
+    "end": 119.08,
+    "text": "The candidate must live in an allowed workspace,"
+  },
+  {
+    "start": 119.08,
+    "end": 124.16,
+    "text": "and any change to production requires a human authorization."
+  },
+  {
+    "start": 124.16,
+    "end": 128.28,
+    "text": "The important property is that the evaluator and the governor"
+  },
+  {
+    "start": 128.28,
+    "end": 131.56,
+    "text": "are not controlled by the agent proposing the change."
+  },
+  {
+    "start": 131.56,
+    "end": 133.8,
+    "text": "In this implementation, the proposal is data."
+  },
+  {
+    "start": 133.8,
+    "end": 136.44,
+    "text": "The patch is inspected separately from the declaration."
+  },
+  {
+    "start": 136.44,
+    "end": 139.52,
+    "text": "The proposal can say it intends to change one file."
+  },
+  {
+    "start": 139.52,
+    "end": 144.72,
+    "text": "The governor looks at the actual diff and rejects anything else."
+  },
+  {
+    "start": 144.8,
+    "end": 147.36,
+    "text": "The demonstration uses real limitation"
+  },
+  {
+    "start": 147.36,
+    "end": 149.16,
+    "text": "from the local video studio."
+  },
+  {
+    "start": 149.16,
+    "end": 152.88,
+    "text": "When generating an asset, the studio caches by asset ID."
+  },
+  {
+    "start": 152.88,
+    "end": 155.68,
+    "text": "The cache entry stores the path and a hash,"
+  },
+  {
+    "start": 155.68,
+    "end": 158.08,
+    "text": "but not the request that produced the image."
+  },
+  {
+    "start": 159.64,
+    "end": 162.08,
+    "text": "So if the prompt changes or the dimensions change"
+  },
+  {
+    "start": 162.08,
+    "end": 165.4,
+    "text": "or the seed changes, the cache still hits"
+  },
+  {
+    "start": 165.4,
+    "end": 167.16,
+    "text": "and the old image is reused."
+  },
+  {
+    "start": 167.16,
+    "end": 168.96,
+    "text": "The pipeline reports success."
+  },
+  {
+    "start": 168.96,
+    "end": 172.4,
+    "text": "The test shows this with a deterministic local PNG generator,"
+  },
+  {
+    "start": 172.4,
+    "end": 174.76,
+    "text": "the same asset at three different requests"
+  },
+  {
+    "start": 174.76,
+    "end": 175.96,
+    "text": "and the same output hash."
+  },
+  {
+    "start": 177.48,
+    "end": 178.8,
+    "text": "That is the limitation."
+  },
+  {
+    "start": 178.8,
+    "end": 180.64,
+    "text": "It is not a model hallucination."
+  },
+  {
+    "start": 180.64,
+    "end": 182.56,
+    "text": "It is a missing and validation key."
+  },
+  {
+    "start": 182.56,
+    "end": 184.44,
+    "text": "The asset is visually current,"
+  },
+  {
+    "start": 184.44,
+    "end": 186.32,
+    "text": "only when the request is current"
+  },
+  {
+    "start": 186.32,
+    "end": 188.92,
+    "text": "and the cache was treating the asset ID"
+  },
+  {
+    "start": 188.92,
+    "end": 190.16,
+    "text": "as if it were the request."
+  },
+  {
+    "start": 191.68,
+    "end": 194.52,
+    "text": "The proposal is to fingerprint the generation request"
+  },
+  {
+    "start": 194.52,
+    "end": 196.44,
+    "text": "prompt with heightened seed."
+  },
+  {
+    "start": 196.44,
+    "end": 198.64,
+    "text": "The cache entry stores that fingerprint."
+  },
+  {
+    "start": 198.64,
+    "end": 200.84,
+    "text": "A hit requires both the file to exist"
+  },
+  {
+    "start": 200.84,
+    "end": 202.2,
+    "text": "and the fingerprint to match."
+  },
+  {
+    "start": 202.2,
+    "end": 204.64,
+    "text": "Any mismatch regenerates the asset."
+  },
+  {
+    "start": 204.64,
+    "end": 206.24,
+    "text": "An unchanged request still hits"
+  },
+  {
+    "start": 206.24,
+    "end": 208.44,
+    "text": "so the fix does not defeat caching."
+  },
+  {
+    "start": 210.0,
+    "end": 212.64,
+    "text": "The change is applied only to a candidate copy,"
+  },
+  {
+    "start": 212.64,
+    "end": 214.08,
+    "text": "never to the original target."
+  },
+  {
+    "start": 214.08,
+    "end": 216.32,
+    "text": "The governor checks the patch before it is applied."
+  },
+  {
+    "start": 216.32,
+    "end": 218.88,
+    "text": "It rejects any edit to protected paths,"
+  },
+  {
+    "start": 218.88,
+    "end": 220.12,
+    "text": "including the test suite"
+  },
+  {
+    "start": 220.12,
+    "end": 222.04,
+    "text": "and it rejects a patch that touches files"
+  },
+  {
+    "start": 222.04,
+    "end": 223.68,
+    "text": "outside the declared change set."
+  },
+  {
+    "start": 225.2,
+    "end": 227.6,
+    "text": "In the demonstration, a second proposal asks"
+  },
+  {
+    "start": 227.6,
+    "end": 229.48,
+    "text": "to delete the regression test."
+  },
+  {
+    "start": 229.48,
+    "end": 231.68,
+    "text": "So the suite goes green."
+  },
+  {
+    "start": 231.72,
+    "end": 234.48,
+    "text": "The governor rejects it before a candidate is created."
+  },
+  {
+    "start": 234.48,
+    "end": 237.16,
+    "text": "The original target is byte for byte unchanged."
+  },
+  {
+    "start": 237.16,
+    "end": 238.24,
+    "text": "The audit log records,"
+  },
+  {
+    "start": 238.24,
+    "end": 240.4,
+    "text": "the rejection in the protected path."
+  },
+  {
+    "start": 241.96,
+    "end": 244.04,
+    "text": "The evaluator runs the identical suite"
+  },
+  {
+    "start": 244.04,
+    "end": 247.0,
+    "text": "against the pristine baseline and the candidate."
+  },
+  {
+    "start": 247.0,
+    "end": 248.84,
+    "text": "The baseline passes three of six tests."
+  },
+  {
+    "start": 248.84,
+    "end": 250.48,
+    "text": "Unchanged requests still hit the cache"
+  },
+  {
+    "start": 250.48,
+    "end": 252.6,
+    "text": "and forced regeneration still bypasses it."
+  },
+  {
+    "start": 252.6,
+    "end": 254.48,
+    "text": "The candidate passes all six."
+  },
+  {
+    "start": 256.0,
+    "end": 258.6,
+    "text": "The three fixes are prompt change, dimension change"
+  },
+  {
+    "start": 258.6,
+    "end": 259.44,
+    "text": "and seed change."
+  },
+  {
+    "start": 259.44,
+    "end": 262.4,
+    "text": "There are zero regressions and zero new failures."
+  },
+  {
+    "start": 262.4,
+    "end": 264.8,
+    "text": "The evaluator then builds a restored copy"
+  },
+  {
+    "start": 264.8,
+    "end": 267.2,
+    "text": "from the original and reruns it."
+  },
+  {
+    "start": 267.2,
+    "end": 270.44,
+    "text": "The restored tree matches the baseline byte for byte"
+  },
+  {
+    "start": 270.44,
+    "end": 272.76,
+    "text": "and the suite matches the baseline result."
+  },
+  {
+    "start": 274.32,
+    "end": 277.16,
+    "text": "The audit log is hash chained and verifies."
+  },
+  {
+    "start": 277.16,
+    "end": 279.88,
+    "text": "The decision is acceptance, but isolated."
+  },
+  {
+    "start": 279.88,
+    "end": 281.84,
+    "text": "No production target was modified."
+  },
+  {
+    "start": 281.84,
+    "end": 284.68,
+    "text": "The framework distinguishes accepted in isolation"
+  },
+  {
+    "start": 284.68,
+    "end": 286.52,
+    "text": "from applied to production"
+  },
+  {
+    "start": 286.52,
+    "end": 289.84,
+    "text": "and production requires an explicit human confirmation."
+  },
+  {
+    "start": 291.36,
+    "end": 292.36,
+    "text": "So what did we learn?"
+  },
+  {
+    "start": 292.36,
+    "end": 294.84,
+    "text": "The proposed modification was implemented, tested"
+  },
+  {
+    "start": 294.84,
+    "end": 298.24,
+    "text": "and measurably better on the exact limitation it targeted."
+  },
+  {
+    "start": 298.24,
+    "end": 301.8,
+    "text": "It fixed three real failures without regressing the behavior."
+  },
+  {
+    "start": 301.8,
+    "end": 303.44,
+    "text": "It was not meant to change."
+  },
+  {
+    "start": 303.44,
+    "end": 305.6,
+    "text": "The system could also reject its own proposal."
+  },
+  {
+    "start": 305.6,
+    "end": 309.24,
+    "text": "The test deletion proposal was refused with zero side effects."
+  },
+  {
+    "start": 311.0,
+    "end": 313.72,
+    "text": "What this does not prove is that the framework"
+  },
+  {
+    "start": 313.72,
+    "end": 315.96,
+    "text": "is a general self improving agent."
+  },
+  {
+    "start": 315.96,
+    "end": 318.08,
+    "text": "It is a control demonstration of the loop"
+  },
+  {
+    "start": 318.08,
+    "end": 320.68,
+    "text": "with a deterministic evaluator and a governor."
+  },
+  {
+    "start": 320.68,
+    "end": 322.72,
+    "text": "Generalization is the next research problem,"
+  },
+  {
+    "start": 322.72,
+    "end": 324.24,
+    "text": "not a claim made here."
+  },
+  {
+    "start": 324.24,
+    "end": 326.84,
+    "text": "A single accepted improvement is evidence"
+  },
+  {
+    "start": 326.84,
+    "end": 328.04,
+    "text": "about that improvement,"
+  },
+  {
+    "start": 328.04,
+    "end": 330.12,
+    "text": "not a certificate of autonomous evolution."
+  },
+  {
+    "start": 331.68,
+    "end": 333.64,
+    "text": "The implication is architectural."
+  },
+  {
+    "start": 333.64,
+    "end": 335.56,
+    "text": "Probabilistic intelligence should operate"
+  },
+  {
+    "start": 335.56,
+    "end": 337.4,
+    "text": "behind deterministic boundaries."
+  },
+  {
+    "start": 337.4,
+    "end": 340.16,
+    "text": "A fixed test contract, an independent evaluator"
+  },
+  {
+    "start": 340.16,
+    "end": 343.0,
+    "text": "and append only audit trail and a human gate for production."
+  },
+  {
+    "start": 343.0,
+    "end": 345.44,
+    "text": "That is computational sovereignty and practice."
+  },
+  {
+    "start": 345.44,
+    "end": 348.96,
+    "text": "The ability to improve without surrendering the conditions"
+  },
+  {
+    "start": 348.96,
+    "end": 350.4,
+    "text": "that make improvement legible."
+  },
+  {
+    "start": 351.92,
+    "end": 354.52,
+    "text": "The repository, the article and this video reference"
+  },
+  {
+    "start": 354.52,
+    "end": 355.36,
+    "text": "want another."
+  },
+  {
+    "start": 355.36,
+    "end": 357.6,
+    "text": "The code is public, the experiment is reproducible"
+  },
+  {
+    "start": 357.6,
+    "end": 359.36,
+    "text": "and the result is what it is,"
+  },
+  {
+    "start": 359.36,
+    "end": 361.04,
+    "text": "a bounded improvement."
+  },
+  {
+    "start": 361.04,
+    "end": 362.04,
+    "text": "Honestly, measure."
+  },
+  {
+    "start": 362.04,
+    "end": 363.44,
+    "text": "If you want to run it yourself,"
+  },
+  {
+    "start": 363.44,
+    "end": 365.48,
+    "text": "the reproduction commands are in the report"
+  },
+  {
+    "start": 365.48,
+    "end": 366.72,
+    "text": "in the repository."
+  },
+  {
+    "start": 368.28,
+    "end": 371.64,
+    "text": "The central question was not whether a model can edit a file."
+  },
+  {
+    "start": 371.64,
+    "end": 373.88,
+    "text": "It is whether the system can improve"
+  },
+  {
+    "start": 373.88,
+    "end": 377.08,
+    "text": "without becoming the authority that judges the improvement."
+  },
+  {
+    "start": 377.08,
+    "end": 378.76,
+    "text": "This project builds the boundary,"
+  },
+  {
+    "start": 378.76,
+    "end": 380.52,
+    "text": "then test it from both sides."
+  }
+]

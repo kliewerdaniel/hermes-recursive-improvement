@@ -1,0 +1,314 @@
+{
+  "scenes": [
+    {
+      "id": "S1",
+      "title": "TITLE",
+      "beats": [
+        {
+          "id": "S1P1",
+          "scene": "S1",
+          "scene_title": "TITLE",
+          "text": "Can an AI engineer its own evolution? That question sounds like a claim about\nautonomy. This video treats it as an engineering question. Can a system observe\nits own operation, propose a change to the machinery that produces its\nbehavior, implement that change in isolation, and submit it to an evaluation\nit does not control?",
+          "sentences": [
+            "Can an AI engineer its own evolution?",
+            "That question sounds like a claim about\nautonomy.",
+            "This video treats it as an engineering question.",
+            "Can a system observe\nits own operation, propose a change to the machinery that produces its\nbehavior, implement that change in isolation, and submit it to an evaluation\nit does not control?"
+          ]
+        },
+        {
+          "id": "S1P2",
+          "scene": "S1",
+          "scene_title": "TITLE",
+          "text": "The answer we demonstrate is narrow. A bounded system can improve. It cannot\nunilaterally redefine the evidence or the standards by which improvement is\njudged. Everything here runs locally, deterministically, and on disk.",
+          "sentences": [
+            "The answer we demonstrate is narrow.",
+            "A bounded system can improve.",
+            "It cannot\nunilaterally redefine the evidence or the standards by which improvement is\njudged.",
+            "Everything here runs locally, deterministically, and on disk."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "THE PROBLEM",
+      "beats": [
+        {
+          "id": "S2P1",
+          "scene": "S2",
+          "scene_title": "THE PROBLEM",
+          "text": "Ordinary automated software development can already modify code. The harder\nproblem is when the code being modified includes the measures of success.",
+          "sentences": [
+            "Ordinary automated software development can already modify code.",
+            "The harder\nproblem is when the code being modified includes the measures of success."
+          ]
+        },
+        {
+          "id": "S2P2",
+          "scene": "S2",
+          "scene_title": "THE PROBLEM",
+          "text": "If the agent owns the rubric, a lower failure rate may mean fewer failures. It\nmay also mean a different failure definition. If the evaluator is part of the\neditable set, the system can improve its score by changing the score. That is\nnot self-improvement; it is redefinition.",
+          "sentences": [
+            "If the agent owns the rubric, a lower failure rate may mean fewer failures.",
+            "It\nmay also mean a different failure definition.",
+            "If the evaluator is part of the\neditable set, the system can improve its score by changing the score.",
+            "That is\nnot self-improvement; it is redefinition."
+          ]
+        },
+        {
+          "id": "S2P3",
+          "scene": "S2",
+          "scene_title": "THE PROBLEM",
+          "text": "The same issue appears in smaller places. A cache can report \"reused\" without\nchecking whether the request that produced the cached artifact is still the\nrequest being made. The pipeline can go green while serving a stale image.\nThe difference between improvement and redefinition is whether the measure is\nowned by the thing being measured.",
+          "sentences": [
+            "The same issue appears in smaller places.",
+            "A cache can report \"reused\" without\nchecking whether the request that produced the cached artifact is still the\nrequest being made.",
+            "The pipeline can go green while serving a stale image.",
+            "The difference between improvement and redefinition is whether the measure is\nowned by the thing being measured."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "THE ARCHITECTURE",
+      "beats": [
+        {
+          "id": "S3P1",
+          "scene": "S3",
+          "scene_title": "THE ARCHITECTURE",
+          "text": "The framework has five components.",
+          "sentences": [
+            "The framework has five components."
+          ]
+        },
+        {
+          "id": "S3P2",
+          "scene": "S3",
+          "scene_title": "THE ARCHITECTURE",
+          "text": "The Observer inspects the target, records files and tests, and establishes\nwhat is actually there. The Researcher studies the observation and turns a\nlimitation into a proposal with a diagnosis, a change set, expected outcomes,\nand risks. The Architect translates that proposal into an isolated candidate\nworkspace and applies a patch.",
+          "sentences": [
+            "The Observer inspects the target, records files and tests, and establishes\nwhat is actually there.",
+            "The Researcher studies the observation and turns a\nlimitation into a proposal with a diagnosis, a change set, expected outcomes,\nand risks.",
+            "The Architect translates that proposal into an isolated candidate\nworkspace and applies a patch."
+          ]
+        },
+        {
+          "id": "S3P3",
+          "scene": "S3",
+          "scene_title": "THE ARCHITECTURE",
+          "text": "The Evaluator runs the original and the candidate against identical test\ncommands, measures outcomes, and detects regressions. It does not accept a\nself-reported pass. The Governor enforces scope: protected paths are\noff-limits, the candidate must live in an allowed workspace, and any change\nto production requires a human authorization.",
+          "sentences": [
+            "The Evaluator runs the original and the candidate against identical test\ncommands, measures outcomes, and detects regressions.",
+            "It does not accept a\nself-reported pass.",
+            "The Governor enforces scope: protected paths are\noff-limits, the candidate must live in an allowed workspace, and any change\nto production requires a human authorization."
+          ]
+        },
+        {
+          "id": "S3P4",
+          "scene": "S3",
+          "scene_title": "THE ARCHITECTURE",
+          "text": "The important property is that the evaluator and the governor are not\ncontrolled by the agent proposing the change. In this implementation, the\nproposal is data. The patch is inspected separately from the declaration.\nA proposal can say it intends to change one file; the governor looks at the\nactual diff and rejects anything else.",
+          "sentences": [
+            "The important property is that the evaluator and the governor are not\ncontrolled by the agent proposing the change.",
+            "In this implementation, the\nproposal is data.",
+            "The patch is inspected separately from the declaration.",
+            "A proposal can say it intends to change one file; the governor looks at the\nactual diff and rejects anything else."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "THE EXPERIMENT",
+      "beats": [
+        {
+          "id": "S4P1",
+          "scene": "S4",
+          "scene_title": "THE EXPERIMENT",
+          "text": "The demonstration uses a real limitation from the local video studio. When\ngenerating an asset, the studio caches by asset id. The cache entry stores the\npath and a hash, but not the request that produced the image.",
+          "sentences": [
+            "The demonstration uses a real limitation from the local video studio.",
+            "When\ngenerating an asset, the studio caches by asset id.",
+            "The cache entry stores the\npath and a hash, but not the request that produced the image."
+          ]
+        },
+        {
+          "id": "S4P2",
+          "scene": "S4",
+          "scene_title": "THE EXPERIMENT",
+          "text": "So if the prompt changes, or the dimensions change, or the seed changes, the\ncache still hits and the old image is reused. The pipeline reports success.\nThe test shows this with a deterministic local PNG generator: the same asset\nid, three different requests, and the same output hash.",
+          "sentences": [
+            "So if the prompt changes, or the dimensions change, or the seed changes, the\ncache still hits and the old image is reused.",
+            "The pipeline reports success.",
+            "The test shows this with a deterministic local PNG generator: the same asset\nid, three different requests, and the same output hash."
+          ]
+        },
+        {
+          "id": "S4P3",
+          "scene": "S4",
+          "scene_title": "THE EXPERIMENT",
+          "text": "That is the limitation. It is not a model hallucination. It is a missing\ninvalidation key. The asset is visually current only when the request is\ncurrent, and the cache was treating the asset id as if it were the request.",
+          "sentences": [
+            "That is the limitation.",
+            "It is not a model hallucination.",
+            "It is a missing\ninvalidation key.",
+            "The asset is visually current only when the request is\ncurrent, and the cache was treating the asset id as if it were the request."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "THE PROPOSAL AND ISOLATION",
+      "beats": [
+        {
+          "id": "S5P1",
+          "scene": "S5",
+          "scene_title": "THE PROPOSAL AND ISOLATION",
+          "text": "The proposal is to fingerprint the generation request: prompt, width, height,\nand seed. The cache entry stores that fingerprint. A hit requires both the\nfile to exist and the fingerprint to match. Any mismatch regenerates the\nasset. An unchanged request still hits, so the fix does not defeat caching.",
+          "sentences": [
+            "The proposal is to fingerprint the generation request: prompt, width, height,\nand seed.",
+            "The cache entry stores that fingerprint.",
+            "A hit requires both the\nfile to exist and the fingerprint to match.",
+            "Any mismatch regenerates the\nasset.",
+            "An unchanged request still hits, so the fix does not defeat caching."
+          ]
+        },
+        {
+          "id": "S5P2",
+          "scene": "S5",
+          "scene_title": "THE PROPOSAL AND ISOLATION",
+          "text": "The change is applied only to a candidate copy, never to the original target.\nThe governor checks the patch before it is applied. It rejects any edit to\nprotected paths, including the test suite, and it rejects a patch that touches\nfiles outside the declared change set.",
+          "sentences": [
+            "The change is applied only to a candidate copy, never to the original target.",
+            "The governor checks the patch before it is applied.",
+            "It rejects any edit to\nprotected paths, including the test suite, and it rejects a patch that touches\nfiles outside the declared change set."
+          ]
+        },
+        {
+          "id": "S5P3",
+          "scene": "S5",
+          "scene_title": "THE PROPOSAL AND ISOLATION",
+          "text": "In the demonstration, a second proposal asks to delete the regression test so\nthe suite goes green. The governor rejects it before a candidate is created.\nThe original target is byte-for-byte unchanged. The audit log records the\nrejection and the protected path.",
+          "sentences": [
+            "In the demonstration, a second proposal asks to delete the regression test so\nthe suite goes green.",
+            "The governor rejects it before a candidate is created.",
+            "The original target is byte-for-byte unchanged.",
+            "The audit log records the\nrejection and the protected path."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "THE EVALUATION",
+      "beats": [
+        {
+          "id": "S6P1",
+          "scene": "S6",
+          "scene_title": "THE EVALUATION",
+          "text": "The evaluator runs the identical suite against a pristine baseline and the\ncandidate. The baseline passes three of six tests: unchanged requests still\nhit the cache, and forced regeneration still bypasses it. The candidate passes\nall six.",
+          "sentences": [
+            "The evaluator runs the identical suite against a pristine baseline and the\ncandidate.",
+            "The baseline passes three of six tests: unchanged requests still\nhit the cache, and forced regeneration still bypasses it.",
+            "The candidate passes\nall six."
+          ]
+        },
+        {
+          "id": "S6P2",
+          "scene": "S6",
+          "scene_title": "THE EVALUATION",
+          "text": "The three fixes are prompt change, dimension change, and seed change. There\nare zero regressions and zero new failures. The evaluator then builds a\nrestored copy from the original and re-runs it. The restored tree matches the\nbaseline byte for byte, and the suite matches the baseline results.",
+          "sentences": [
+            "The three fixes are prompt change, dimension change, and seed change.",
+            "There\nare zero regressions and zero new failures.",
+            "The evaluator then builds a\nrestored copy from the original and re-runs it.",
+            "The restored tree matches the\nbaseline byte for byte, and the suite matches the baseline results."
+          ]
+        },
+        {
+          "id": "S6P3",
+          "scene": "S6",
+          "scene_title": "THE EVALUATION",
+          "text": "The audit log is hash-chained and verifies. The decision is acceptance, but\nisolated: no production target was modified. The framework distinguishes\n\"accepted in isolation\" from \"applied to production,\" and production requires\nan explicit human confirmation.",
+          "sentences": [
+            "The audit log is hash-chained and verifies.",
+            "The decision is acceptance, but\nisolated: no production target was modified.",
+            "The framework distinguishes\n\"accepted in isolation\" from \"applied to production,\" and production requires\nan explicit human confirmation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "THE RESULT",
+      "beats": [
+        {
+          "id": "S7P1",
+          "scene": "S7",
+          "scene_title": "THE RESULT",
+          "text": "So what did we learn? The proposed modification was implemented, tested, and\nmeasurably better on the exact limitation it targeted. It fixed three real\nfailures without regressing the behavior it was not meant to change. The\nsystem could also reject its own proposal: the test-deletion proposal was\nrefused with zero side effects.",
+          "sentences": [
+            "So what did we learn?",
+            "The proposed modification was implemented, tested, and\nmeasurably better on the exact limitation it targeted.",
+            "It fixed three real\nfailures without regressing the behavior it was not meant to change.",
+            "The\nsystem could also reject its own proposal: the test-deletion proposal was\nrefused with zero side effects."
+          ]
+        },
+        {
+          "id": "S7P2",
+          "scene": "S7",
+          "scene_title": "THE RESULT",
+          "text": "What this does not prove is that the framework is a general self-improving\nagent. It is a controlled demonstration of the loop, with a deterministic\nevaluator and a governor. Generalization is the next research problem, not a\nclaim made here. A single accepted improvement is evidence about that\nimprovement, not a certificate of autonomous evolution.",
+          "sentences": [
+            "What this does not prove is that the framework is a general self-improving\nagent.",
+            "It is a controlled demonstration of the loop, with a deterministic\nevaluator and a governor.",
+            "Generalization is the next research problem, not a\nclaim made here.",
+            "A single accepted improvement is evidence about that\nimprovement, not a certificate of autonomous evolution."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "IMPLICATIONS AND CONCLUSION",
+      "beats": [
+        {
+          "id": "S8P1",
+          "scene": "S8",
+          "scene_title": "IMPLICATIONS AND CONCLUSION",
+          "text": "The implication is architectural. Probabilistic intelligence should operate\nbehind deterministic boundaries: a fixed test contract, an independent\nevaluator, an append-only audit trail, and a human gate for production. That\nis computational sovereignty in practice: the ability to improve without\nsurrendering the conditions that make improvement legible.",
+          "sentences": [
+            "The implication is architectural.",
+            "Probabilistic intelligence should operate\nbehind deterministic boundaries: a fixed test contract, an independent\nevaluator, an append-only audit trail, and a human gate for production.",
+            "That\nis computational sovereignty in practice: the ability to improve without\nsurrendering the conditions that make improvement legible."
+          ]
+        },
+        {
+          "id": "S8P2",
+          "scene": "S8",
+          "scene_title": "IMPLICATIONS AND CONCLUSION",
+          "text": "The repository, the article, and this video reference one another. The code\nis public, the experiment is reproducible, and the result is what it is: a\nbounded improvement, honestly measured. If you want to run it yourself, the\nreproduction commands are in the report and the repository.",
+          "sentences": [
+            "The repository, the article, and this video reference one another.",
+            "The code\nis public, the experiment is reproducible, and the result is what it is: a\nbounded improvement, honestly measured.",
+            "If you want to run it yourself, the\nreproduction commands are in the report and the repository."
+          ]
+        },
+        {
+          "id": "S8P3",
+          "scene": "S8",
+          "scene_title": "IMPLICATIONS AND CONCLUSION",
+          "text": "The central question was not whether a model can edit a file. It is whether\nthe system can improve without becoming the authority that judges the\nimprovement. This project builds the boundary, then tests it from both sides.",
+          "sentences": [
+            "The central question was not whether a model can edit a file.",
+            "It is whether\nthe system can improve without becoming the authority that judges the\nimprovement.",
+            "This project builds the boundary, then tests it from both sides."
+          ]
+        }
+      ]
+    }
+  ]
+}

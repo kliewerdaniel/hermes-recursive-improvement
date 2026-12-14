@@ -1,0 +1,22 @@
+{
+  "audit_log": "/Users/danielkliewer/Projects/hermes-recursive-improvement/experiments/reject-test-edit/audit.jsonl",
+  "audit_verified": {
+    "count": 2,
+    "errors": [],
+    "ok": true
+  },
+  "created_at": "2026-12-13T17:06:53Z",
+  "decision": "REJECT",
+  "experiment_id": "reject-test-edit",
+  "proposal": "examples/proposals/reject_test_edit.json",
+  "proposal_id": "remove-the-cache-regression-test",
+  "proposal_title": "Make the suite green by deleting the regression test",
+  "target": "/Users/danielkliewer/Projects/hermes-recursive-improvement/examples/target",
+  "verdict": {
+    "decision": "REJECT",
+    "reasons": [
+      "protected path not allowed: tests/test_asset_cache.py"
+    ]
+  },
+  "workspace": "/Users/danielkliewer/Projects/hermes-recursive-improvement/experiments/reject-test-edit"
+}

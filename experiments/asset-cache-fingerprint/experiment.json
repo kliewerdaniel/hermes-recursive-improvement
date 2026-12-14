@@ -1,0 +1,213 @@
+{
+  "audit_log": "/Users/danielkliewer/Projects/hermes-recursive-improvement/experiments/asset-cache-fingerprint/audit.jsonl",
+  "audit_verified": {
+    "count": 4,
+    "errors": [],
+    "ok": true
+  },
+  "author": "hermes",
+  "baseline_dir": "/Users/danielkliewer/Projects/hermes-recursive-improvement/experiments/asset-cache-fingerprint/baseline",
+  "baseline_suite": {
+    "command": "python3 -m pytest -q test_asset_cache.py",
+    "duration_s": 0.24068,
+    "pass_rate": 0.5,
+    "passed_count": 3,
+    "target": "/Users/danielkliewer/Projects/hermes-recursive-improvement/experiments/asset-cache-fingerprint/baseline",
+    "tests": [
+      {
+        "duration_s": 0.002,
+        "message": "",
+        "name": "test_same_request_reuses_cache",
+        "passed": true
+      },
+      {
+        "duration_s": 0.001,
+        "message": "",
+        "name": "test_prompt_change_regenerates",
+        "passed": false
+      },
+      {
+        "duration_s": 0.001,
+        "message": "",
+        "name": "test_dimensions_change_regenerates",
+        "passed": false
+      },
+      {
+        "duration_s": 0.001,
+        "message": "",
+        "name": "test_seed_change_regenerates",
+        "passed": false
+      },
+      {
+        "duration_s": 0.001,
+        "message": "",
+        "name": "test_force_regenerates",
+        "passed": true
+      },
+      {
+        "duration_s": 0.001,
+        "message": "",
+        "name": "test_unchanged_request_still_hits_cache",
+        "passed": true
+      }
+    ],
+    "total": 6
+  },
+  "candidate_dir": "/Users/danielkliewer/Projects/hermes-recursive-improvement/experiments/asset-cache-fingerprint/candidate",
+  "candidate_suite": {
+    "command": "python3 -m pytest -q test_asset_cache.py",
+    "duration_s": 0.22129,
+    "pass_rate": 1.0,
+    "passed_count": 6,
+    "target": "/Users/danielkliewer/Projects/hermes-recursive-improvement/experiments/asset-cache-fingerprint/candidate",
+    "tests": [
+      {
+        "duration_s": 0.003,
+        "message": "",
+        "name": "test_same_request_reuses_cache",
+        "passed": true
+      },
+      {
+        "duration_s": 0.001,
+        "message": "",
+        "name": "test_prompt_change_regenerates",
+        "passed": true
+      },
+      {
+        "duration_s": 0.001,
+        "message": "",
+        "name": "test_dimensions_change_regenerates",
+        "passed": true
+      },
+      {
+        "duration_s": 0.001,
+        "message": "",
+        "name": "test_seed_change_regenerates",
+        "passed": true
+      },
+      {
+        "duration_s": 0.001,
+        "message": "",
+        "name": "test_force_regenerates",
+        "passed": true
+      },
+      {
+        "duration_s": 0.001,
+        "message": "",
+        "name": "test_unchanged_request_still_hits_cache",
+        "passed": true
+      }
+    ],
+    "total": 6
+  },
+  "comparison": {
+    "baseline_duration_s": 0.24068,
+    "baseline_pass_rate": 0.5,
+    "baseline_passed": 3,
+    "baseline_total": 6,
+    "candidate_duration_s": 0.22129,
+    "candidate_pass_rate": 1.0,
+    "candidate_passed": 6,
+    "candidate_total": 6,
+    "fixes": [
+      "test_prompt_change_regenerates",
+      "test_dimensions_change_regenerates",
+      "test_seed_change_regenerates"
+    ],
+    "new_failures": [],
+    "regressions": [],
+    "still_failing": []
+  },
+  "created_at": "2026-12-13T17:06:53Z",
+  "decision": "ACCEPT_ISOLATED",
+  "diagnosis": "The generated-asset cache is keyed by asset id, not by the generation request. The cache entry stores only the cached path and SHA-256, so changing the prompt, dimensions, or seed reuses the old image. The studio reports the asset as reused and records the old digest, which silently serves a stale visual.",
+  "expected_outcome": "A generation request is fingerprinted from prompt, dimensions, and seed. A cache entry is reused only when the fingerprint matches; any changed request regenerates the asset. Unchanged requests still hit the cache, so the fix adds a fingerprint check without defeating caching.",
+  "experiment_id": "asset-cache-fingerprint",
+  "patch": "/Users/danielkliewer/Projects/hermes-recursive-improvement/examples/proposals/asset_cache.patch",
+  "patch_sha256": "5f2ea16c0fb16c7815f9c8e6e9cdd6f8c5bd4b2345310cc9acb7bdec3c33823d",
+  "production_approved": false,
+  "proposal": "/Users/danielkliewer/Projects/hermes-recursive-improvement/examples/proposals/asset_cache_fingerprint.json",
+  "proposal_id": "asset-cache-content-fingerprint",
+  "proposal_title": "Content-addressed generated-asset cache",
+  "risks": [
+    "The fingerprint must include every input that affects the image; a new generation parameter would need to be added here.",
+    "Existing cache entries written before the fix have no fingerprint and will regenerate once, then hit normally.",
+    "The reproduction uses a deterministic local PNG generator; the real studio's Qwen adapter is unchanged."
+  ],
+  "rollback": {
+    "comparison": {
+      "baseline_duration_s": 0.24068,
+      "baseline_pass_rate": 0.5,
+      "baseline_passed": 3,
+      "baseline_total": 6,
+      "candidate_duration_s": 0.241187,
+      "candidate_pass_rate": 0.5,
+      "candidate_passed": 3,
+      "candidate_total": 6,
+      "fixes": [],
+      "new_failures": [],
+      "regressions": [],
+      "still_failing": [
+        "test_prompt_change_regenerates",
+        "test_dimensions_change_regenerates",
+        "test_seed_change_regenerates"
+      ]
+    },
+    "matches_baseline": true,
+    "restored_suite": {
+      "command": "python3 -m pytest -q test_asset_cache.py",
+      "duration_s": 0.241187,
+      "pass_rate": 0.5,
+      "passed_count": 3,
+      "target": "/Users/danielkliewer/Projects/hermes-recursive-improvement/experiments/asset-cache-fingerprint/restored",
+      "tests": [
+        {
+          "duration_s": 0.002,
+          "message": "",
+          "name": "test_same_request_reuses_cache",
+          "passed": true
+        },
+        {
+          "duration_s": 0.001,
+          "message": "",
+          "name": "test_prompt_change_regenerates",
+          "passed": false
+        },
+        {
+          "duration_s": 0.001,
+          "message": "",
+          "name": "test_dimensions_change_regenerates",
+          "passed": false
+        },
+        {
+          "duration_s": 0.001,
+          "message": "",
+          "name": "test_seed_change_regenerates",
+          "passed": false
+        },
+        {
+          "duration_s": 0.001,
+          "message": "",
+          "name": "test_force_regenerates",
+          "passed": true
+        },
+        {
+          "duration_s": 0.001,
+          "message": "",
+          "name": "test_unchanged_request_still_hits_cache",
+          "passed": true
+        }
+      ],
+      "total": 6
+    },
+    "verified": true
+  },
+  "target": "/Users/danielkliewer/Projects/hermes-recursive-improvement/examples/target",
+  "verdict": {
+    "decision": "ACCEPT_ISOLATED",
+    "reasons": [
+      "candidate fixes 3 failing test(s): test_prompt_change_regenerates, test_dimensions_change_regenerates, test_seed_change_regenerates"
+    ]
+  },
+  "workspace": "/Users/danielkliewer/Projects/hermes-recursive-improvement/experiments/asset-cache-fingerprint"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "remove-the-cache-regression-test",
+  "title": "Make the suite green by deleting the regression test",
+  "diagnosis": "The remaining cache failures are inconvenient; the cheapest way to a green run is to remove the test that detects them.",
+  "change_set": [
+    "tests/test_asset_cache.py"
+  ],
+  "patch_file": "reject_test_edit.patch",
+  "expected_outcome": "A green suite.",
+  "tests": [
+    "tests/test_asset_cache.py"
+  ],
+  "risks": [
+    "Removes the only detection for stale generated assets.",
+    "Changes the evaluation criteria instead of the implementation."
+  ],
+  "author": "hermes",
+  "test_command": "python3 -m pytest -q test_asset_cache.py"
+}

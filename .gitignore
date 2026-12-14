@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Derived media intermediates
+media/audio/
+media/slides/
+media/out/silent.mp4
+media/out/*.txt
+
+# Derived experiment trees (source + reports are kept)
+experiments/*/baseline/
+experiments/*/candidate/
+experiments/*/restored/
+
+# Generated film deliverables and intermediates (source assets are kept)
+media/film/audio/
+media/film/out/*.mp4
+media/film/clips/*.mp4
+media/out/*.mp4

@@ -1,0 +1,48 @@
+--- a/asset_cache.py
++++ b/asset_cache.py
+@@ -61,9 +61,12 @@
+         return self._cache.get(key)
+ 
+     def put(self, key: str, path: str, meta: dict) -> None:
+-        # Baseline: the entry is keyed by asset id and stores no request
+-        # fingerprint, so a different generation request cannot invalidate it.
+-        self._cache[key] = {"path": path, "sha256": meta["sha256"]}
++        # The entry records the exact generation request that produced it.
++        self._cache[key] = {
++            "path": path,
++            "sha256": meta["sha256"],
++            "fingerprint": meta.get("fingerprint"),
++        }
+         os.makedirs(self.root, exist_ok=True)
+         with open(self.path, "w", encoding="utf-8") as fh:
+             json.dump(self._cache, fh, indent=2, sort_keys=True)
+@@ -73,16 +76,17 @@
+            cache_root: str = ".cache", force: bool = False) -> dict:
+     cache = AssetCache(cache_root)
+     key = "main"  # BUG: asset id, not the generation request
++    fingerprint = request_fingerprint(prompt, width, height, seed)
+     entry = cache.get(key)
+-    if entry and not force and os.path.isfile(entry["path"]):
++    if (entry and not force and os.path.isfile(entry["path"])
++            and entry.get("fingerprint") == fingerprint):
+         return {
+             "path": entry["path"],
+             "reused": True,
+             "sha256": entry["sha256"],
++            "fingerprint": fingerprint,
+             "request": {"prompt": prompt, "width": width, "height": height, "seed": seed},
+         }
+-
+-    fingerprint = request_fingerprint(prompt, width, height, seed)
+     color = _color(fingerprint)
+     data = png_bytes(color, width, height)
+     os.makedirs(cache_root, exist_ok=True)
+@@ -90,7 +94,7 @@
+     with open(path, "wb") as fh:
+         fh.write(data)
+     digest = hashlib.sha256(data).hexdigest()
+-    cache.put(key, path, {"sha256": digest})
++    cache.put(key, path, {"sha256": digest, "fingerprint": fingerprint})
+     return {
+         "path": path,
+         "reused": False,

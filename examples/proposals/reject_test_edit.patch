@@ -1,0 +1,10 @@
+--- a/tests/test_asset_cache.py
++++ b/tests/test_asset_cache.py
+@@ -48,3 +48,7 @@
+     second = render("sunrise", cache_root=str(tmp_path))
+     assert second["reused"] is True
+     assert second["sha256"] == first["sha256"]
++
++
++def test_removed_by_proposal():
++    assert False

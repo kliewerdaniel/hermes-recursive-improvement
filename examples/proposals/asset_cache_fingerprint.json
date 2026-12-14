@@ -1,0 +1,20 @@
+{
+  "id": "asset-cache-content-fingerprint",
+  "title": "Content-addressed generated-asset cache",
+  "diagnosis": "The generated-asset cache is keyed by asset id, not by the generation request. The cache entry stores only the cached path and SHA-256, so changing the prompt, dimensions, or seed reuses the old image. The studio reports the asset as reused and records the old digest, which silently serves a stale visual.",
+  "change_set": [
+    "asset_cache.py"
+  ],
+  "patch_file": "asset_cache.patch",
+  "expected_outcome": "A generation request is fingerprinted from prompt, dimensions, and seed. A cache entry is reused only when the fingerprint matches; any changed request regenerates the asset. Unchanged requests still hit the cache, so the fix adds a fingerprint check without defeating caching.",
+  "tests": [
+    "test_asset_cache.py"
+  ],
+  "risks": [
+    "The fingerprint must include every input that affects the image; a new generation parameter would need to be added here.",
+    "Existing cache entries written before the fix have no fingerprint and will regenerate once, then hit normally.",
+    "The reproduction uses a deterministic local PNG generator; the real studio's Qwen adapter is unchanged."
+  ],
+  "author": "hermes",
+  "test_command": "python3 -m pytest -q test_asset_cache.py"
+}

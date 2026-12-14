@@ -1,0 +1,2242 @@
+{
+  "engine": "vox",
+  "voice": "ryan.wav",
+  "speed": 1.0,
+  "sr": 24000,
+  "lead": 0.6,
+  "gap": 0.18,
+  "tail": 0.8,
+  "beat_gap": 0.3,
+  "total": 381.4537,
+  "speech_total": 332.4534,
+  "scenes": [
+    {
+      "id": "S1",
+      "title": "TITLE",
+      "beats": [
+        {
+          "id": "S1P1",
+          "scene": "S1",
+          "scene_title": "TITLE",
+          "text": "Can an AI engineer its own evolution? That question sounds like a claim about\nautonomy. This video treats it as an engineering question. Can a system observe\nits own operation, propose a change to the machinery that produces its\nbehavior, implement that change in isolation, and submit it to an evaluation\nit does not control?",
+          "sentences": [
+            "Can an AI engineer its own evolution?",
+            "That question sounds like a claim about\nautonomy.",
+            "This video treats it as an engineering question.",
+            "Can a system observe\nits own operation, propose a change to the machinery that produces its\nbehavior, implement that change in isolation, and submit it to an evaluation\nit does not control?"
+          ]
+        },
+        {
+          "id": "S1P2",
+          "scene": "S1",
+          "scene_title": "TITLE",
+          "text": "The answer we demonstrate is narrow. A bounded system can improve. It cannot\nunilaterally redefine the evidence or the standards by which improvement is\njudged. Everything here runs locally, deterministically, and on disk.",
+          "sentences": [
+            "The answer we demonstrate is narrow.",
+            "A bounded system can improve.",
+            "It cannot\nunilaterally redefine the evidence or the standards by which improvement is\njudged.",
+            "Everything here runs locally, deterministically, and on disk."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "THE PROBLEM",
+      "beats": [
+        {
+          "id": "S2P1",
+          "scene": "S2",
+          "scene_title": "THE PROBLEM",
+          "text": "Ordinary automated software development can already modify code. The harder\nproblem is when the code being modified includes the measures of success.",
+          "sentences": [
+            "Ordinary automated software development can already modify code.",
+            "The harder\nproblem is when the code being modified includes the measures of success."
+          ]
+        },
+        {
+          "id": "S2P2",
+          "scene": "S2",
+          "scene_title": "THE PROBLEM",
+          "text": "If the agent owns the rubric, a lower failure rate may mean fewer failures. It\nmay also mean a different failure definition. If the evaluator is part of the\neditable set, the system can improve its score by changing the score. That is\nnot self-improvement; it is redefinition.",
+          "sentences": [
+            "If the agent owns the rubric, a lower failure rate may mean fewer failures.",
+            "It\nmay also mean a different failure definition.",
+            "If the evaluator is part of the\neditable set, the system can improve its score by changing the score.",
+            "That is\nnot self-improvement; it is redefinition."
+          ]
+        },
+        {
+          "id": "S2P3",
+          "scene": "S2",
+          "scene_title": "THE PROBLEM",
+          "text": "The same issue appears in smaller places. A cache can report \"reused\" without\nchecking whether the request that produced the cached artifact is still the\nrequest being made. The pipeline can go green while serving a stale image.\nThe difference between improvement and redefinition is whether the measure is\nowned by the thing being measured.",
+          "sentences": [
+            "The same issue appears in smaller places.",
+            "A cache can report \"reused\" without\nchecking whether the request that produced the cached artifact is still the\nrequest being made.",
+            "The pipeline can go green while serving a stale image.",
+            "The difference between improvement and redefinition is whether the measure is\nowned by the thing being measured."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "THE ARCHITECTURE",
+      "beats": [
+        {
+          "id": "S3P1",
+          "scene": "S3",
+          "scene_title": "THE ARCHITECTURE",
+          "text": "The framework has five components.",
+          "sentences": [
+            "The framework has five components."
+          ]
+        },
+        {
+          "id": "S3P2",
+          "scene": "S3",
+          "scene_title": "THE ARCHITECTURE",
+          "text": "The Observer inspects the target, records files and tests, and establishes\nwhat is actually there. The Researcher studies the observation and turns a\nlimitation into a proposal with a diagnosis, a change set, expected outcomes,\nand risks. The Architect translates that proposal into an isolated candidate\nworkspace and applies a patch.",
+          "sentences": [
+            "The Observer inspects the target, records files and tests, and establishes\nwhat is actually there.",
+            "The Researcher studies the observation and turns a\nlimitation into a proposal with a diagnosis, a change set, expected outcomes,\nand risks.",
+            "The Architect translates that proposal into an isolated candidate\nworkspace and applies a patch."
+          ]
+        },
+        {
+          "id": "S3P3",
+          "scene": "S3",
+          "scene_title": "THE ARCHITECTURE",
+          "text": "The Evaluator runs the original and the candidate against identical test\ncommands, measures outcomes, and detects regressions. It does not accept a\nself-reported pass. The Governor enforces scope: protected paths are\noff-limits, the candidate must live in an allowed workspace, and any change\nto production requires a human authorization.",
+          "sentences": [
+            "The Evaluator runs the original and the candidate against identical test\ncommands, measures outcomes, and detects regressions.",
+            "It does not accept a\nself-reported pass.",
+            "The Governor enforces scope: protected paths are\noff-limits, the candidate must live in an allowed workspace, and any change\nto production requires a human authorization."
+          ]
+        },
+        {
+          "id": "S3P4",
+          "scene": "S3",
+          "scene_title": "THE ARCHITECTURE",
+          "text": "The important property is that the evaluator and the governor are not\ncontrolled by the agent proposing the change. In this implementation, the\nproposal is data. The patch is inspected separately from the declaration.\nA proposal can say it intends to change one file; the governor looks at the\nactual diff and rejects anything else.",
+          "sentences": [
+            "The important property is that the evaluator and the governor are not\ncontrolled by the agent proposing the change.",
+            "In this implementation, the\nproposal is data.",
+            "The patch is inspected separately from the declaration.",
+            "A proposal can say it intends to change one file; the governor looks at the\nactual diff and rejects anything else."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "THE EXPERIMENT",
+      "beats": [
+        {
+          "id": "S4P1",
+          "scene": "S4",
+          "scene_title": "THE EXPERIMENT",
+          "text": "The demonstration uses a real limitation from the local video studio. When\ngenerating an asset, the studio caches by asset id. The cache entry stores the\npath and a hash, but not the request that produced the image.",
+          "sentences": [
+            "The demonstration uses a real limitation from the local video studio.",
+            "When\ngenerating an asset, the studio caches by asset id.",
+            "The cache entry stores the\npath and a hash, but not the request that produced the image."
+          ]
+        },
+        {
+          "id": "S4P2",
+          "scene": "S4",
+          "scene_title": "THE EXPERIMENT",
+          "text": "So if the prompt changes, or the dimensions change, or the seed changes, the\ncache still hits and the old image is reused. The pipeline reports success.\nThe test shows this with a deterministic local PNG generator: the same asset\nid, three different requests, and the same output hash.",
+          "sentences": [
+            "So if the prompt changes, or the dimensions change, or the seed changes, the\ncache still hits and the old image is reused.",
+            "The pipeline reports success.",
+            "The test shows this with a deterministic local PNG generator: the same asset\nid, three different requests, and the same output hash."
+          ]
+        },
+        {
+          "id": "S4P3",
+          "scene": "S4",
+          "scene_title": "THE EXPERIMENT",
+          "text": "That is the limitation. It is not a model hallucination. It is a missing\ninvalidation key. The asset is visually current only when the request is\ncurrent, and the cache was treating the asset id as if it were the request.",
+          "sentences": [
+            "That is the limitation.",
+            "It is not a model hallucination.",
+            "It is a missing\ninvalidation key.",
+            "The asset is visually current only when the request is\ncurrent, and the cache was treating the asset id as if it were the request."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "THE PROPOSAL AND ISOLATION",
+      "beats": [
+        {
+          "id": "S5P1",
+          "scene": "S5",
+          "scene_title": "THE PROPOSAL AND ISOLATION",
+          "text": "The proposal is to fingerprint the generation request: prompt, width, height,\nand seed. The cache entry stores that fingerprint. A hit requires both the\nfile to exist and the fingerprint to match. Any mismatch regenerates the\nasset. An unchanged request still hits, so the fix does not defeat caching.",
+          "sentences": [
+            "The proposal is to fingerprint the generation request: prompt, width, height,\nand seed.",
+            "The cache entry stores that fingerprint.",
+            "A hit requires both the\nfile to exist and the fingerprint to match.",
+            "Any mismatch regenerates the\nasset.",
+            "An unchanged request still hits, so the fix does not defeat caching."
+          ]
+        },
+        {
+          "id": "S5P2",
+          "scene": "S5",
+          "scene_title": "THE PROPOSAL AND ISOLATION",
+          "text": "The change is applied only to a candidate copy, never to the original target.\nThe governor checks the patch before it is applied. It rejects any edit to\nprotected paths, including the test suite, and it rejects a patch that touches\nfiles outside the declared change set.",
+          "sentences": [
+            "The change is applied only to a candidate copy, never to the original target.",
+            "The governor checks the patch before it is applied.",
+            "It rejects any edit to\nprotected paths, including the test suite, and it rejects a patch that touches\nfiles outside the declared change set."
+          ]
+        },
+        {
+          "id": "S5P3",
+          "scene": "S5",
+          "scene_title": "THE PROPOSAL AND ISOLATION",
+          "text": "In the demonstration, a second proposal asks to delete the regression test so\nthe suite goes green. The governor rejects it before a candidate is created.\nThe original target is byte-for-byte unchanged. The audit log records the\nrejection and the protected path.",
+          "sentences": [
+            "In the demonstration, a second proposal asks to delete the regression test so\nthe suite goes green.",
+            "The governor rejects it before a candidate is created.",
+            "The original target is byte-for-byte unchanged.",
+            "The audit log records the\nrejection and the protected path."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "THE EVALUATION",
+      "beats": [
+        {
+          "id": "S6P1",
+          "scene": "S6",
+          "scene_title": "THE EVALUATION",
+          "text": "The evaluator runs the identical suite against a pristine baseline and the\ncandidate. The baseline passes three of six tests: unchanged requests still\nhit the cache, and forced regeneration still bypasses it. The candidate passes\nall six.",
+          "sentences": [
+            "The evaluator runs the identical suite against a pristine baseline and the\ncandidate.",
+            "The baseline passes three of six tests: unchanged requests still\nhit the cache, and forced regeneration still bypasses it.",
+            "The candidate passes\nall six."
+          ]
+        },
+        {
+          "id": "S6P2",
+          "scene": "S6",
+          "scene_title": "THE EVALUATION",
+          "text": "The three fixes are prompt change, dimension change, and seed change. There\nare zero regressions and zero new failures. The evaluator then builds a\nrestored copy from the original and re-runs it. The restored tree matches the\nbaseline byte for byte, and the suite matches the baseline results.",
+          "sentences": [
+            "The three fixes are prompt change, dimension change, and seed change.",
+            "There\nare zero regressions and zero new failures.",
+            "The evaluator then builds a\nrestored copy from the original and re-runs it.",
+            "The restored tree matches the\nbaseline byte for byte, and the suite matches the baseline results."
+          ]
+        },
+        {
+          "id": "S6P3",
+          "scene": "S6",
+          "scene_title": "THE EVALUATION",
+          "text": "The audit log is hash-chained and verifies. The decision is acceptance, but\nisolated: no production target was modified. The framework distinguishes\n\"accepted in isolation\" from \"applied to production,\" and production requires\nan explicit human confirmation.",
+          "sentences": [
+            "The audit log is hash-chained and verifies.",
+            "The decision is acceptance, but\nisolated: no production target was modified.",
+            "The framework distinguishes\n\"accepted in isolation\" from \"applied to production,\" and production requires\nan explicit human confirmation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "THE RESULT",
+      "beats": [
+        {
+          "id": "S7P1",
+          "scene": "S7",
+          "scene_title": "THE RESULT",
+          "text": "So what did we learn? The proposed modification was implemented, tested, and\nmeasurably better on the exact limitation it targeted. It fixed three real\nfailures without regressing the behavior it was not meant to change. The\nsystem could also reject its own proposal: the test-deletion proposal was\nrefused with zero side effects.",
+          "sentences": [
+            "So what did we learn?",
+            "The proposed modification was implemented, tested, and\nmeasurably better on the exact limitation it targeted.",
+            "It fixed three real\nfailures without regressing the behavior it was not meant to change.",
+            "The\nsystem could also reject its own proposal: the test-deletion proposal was\nrefused with zero side effects."
+          ]
+        },
+        {
+          "id": "S7P2",
+          "scene": "S7",
+          "scene_title": "THE RESULT",
+          "text": "What this does not prove is that the framework is a general self-improving\nagent. It is a controlled demonstration of the loop, with a deterministic\nevaluator and a governor. Generalization is the next research problem, not a\nclaim made here. A single accepted improvement is evidence about that\nimprovement, not a certificate of autonomous evolution.",
+          "sentences": [
+            "What this does not prove is that the framework is a general self-improving\nagent.",
+            "It is a controlled demonstration of the loop, with a deterministic\nevaluator and a governor.",
+            "Generalization is the next research problem, not a\nclaim made here.",
+            "A single accepted improvement is evidence about that\nimprovement, not a certificate of autonomous evolution."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "IMPLICATIONS AND CONCLUSION",
+      "beats": [
+        {
+          "id": "S8P1",
+          "scene": "S8",
+          "scene_title": "IMPLICATIONS AND CONCLUSION",
+          "text": "The implication is architectural. Probabilistic intelligence should operate\nbehind deterministic boundaries: a fixed test contract, an independent\nevaluator, an append-only audit trail, and a human gate for production. That\nis computational sovereignty in practice: the ability to improve without\nsurrendering the conditions that make improvement legible.",
+          "sentences": [
+            "The implication is architectural.",
+            "Probabilistic intelligence should operate\nbehind deterministic boundaries: a fixed test contract, an independent\nevaluator, an append-only audit trail, and a human gate for production.",
+            "That\nis computational sovereignty in practice: the ability to improve without\nsurrendering the conditions that make improvement legible."
+          ]
+        },
+        {
+          "id": "S8P2",
+          "scene": "S8",
+          "scene_title": "IMPLICATIONS AND CONCLUSION",
+          "text": "The repository, the article, and this video reference one another. The code\nis public, the experiment is reproducible, and the result is what it is: a\nbounded improvement, honestly measured. If you want to run it yourself, the\nreproduction commands are in the report and the repository.",
+          "sentences": [
+            "The repository, the article, and this video reference one another.",
+            "The code\nis public, the experiment is reproducible, and the result is what it is: a\nbounded improvement, honestly measured.",
+            "If you want to run it yourself, the\nreproduction commands are in the report and the repository."
+          ]
+        },
+        {
+          "id": "S8P3",
+          "scene": "S8",
+          "scene_title": "IMPLICATIONS AND CONCLUSION",
+          "text": "The central question was not whether a model can edit a file. It is whether\nthe system can improve without becoming the authority that judges the\nimprovement. This project builds the boundary, then tests it from both sides.",
+          "sentences": [
+            "The central question was not whether a model can edit a file.",
+            "It is whether\nthe system can improve without becoming the authority that judges the\nimprovement.",
+            "This project builds the boundary, then tests it from both sides."
+          ]
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "S1P1",
+      "scene": "S1",
+      "scene_title": "TITLE",
+      "text": "Can an AI engineer its own evolution? That question sounds like a claim about\nautonomy. This video treats it as an engineering question. Can a system observe\nits own operation, propose a change to the machinery that produces its\nbehavior, implement that change in isolation, and submit it to an evaluation\nit does not control?",
+      "start": 0.0,
+      "duration": 18.2371,
+      "speech_start": 0.6,
+      "speech_end": 17.4371,
+      "sentences": [
+        {
+          "id": "S1P1S1",
+          "text": "Can an AI engineer its own evolution?",
+          "start": 0.6,
+          "duration": 2.0699,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P1S1.wav"
+        },
+        {
+          "id": "S1P1S2",
+          "text": "That question sounds like a claim about\nautonomy.",
+          "start": 2.8499,
+          "duration": 2.6349,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P1S2.wav"
+        },
+        {
+          "id": "S1P1S3",
+          "text": "This video treats it as an engineering question.",
+          "start": 5.6648,
+          "duration": 2.1371,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P1S3.wav"
+        },
+        {
+          "id": "S1P1S4",
+          "text": "Can a system observe\nits own operation, propose a change to the machinery that produces its\nbehavior, implement that change in isolation, and submit it to an evaluation\nit does not control?",
+          "start": 7.9819,
+          "duration": 9.4552,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P1S4.wav"
+        }
+      ]
+    },
+    {
+      "id": "S1P2",
+      "scene": "S1",
+      "scene_title": "TITLE",
+      "text": "The answer we demonstrate is narrow. A bounded system can improve. It cannot\nunilaterally redefine the evidence or the standards by which improvement is\njudged. Everything here runs locally, deterministically, and on disk.",
+      "start": 18.5371,
+      "duration": 15.0524,
+      "speech_start": 19.1371,
+      "speech_end": 32.7895,
+      "sentences": [
+        {
+          "id": "S1P2S1",
+          "text": "The answer we demonstrate is narrow.",
+          "start": 19.1371,
+          "duration": 2.0714,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P2S1.wav"
+        },
+        {
+          "id": "S1P2S2",
+          "text": "A bounded system can improve.",
+          "start": 21.3885,
+          "duration": 2.0262,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P2S2.wav"
+        },
+        {
+          "id": "S1P2S3",
+          "text": "It cannot\nunilaterally redefine the evidence or the standards by which improvement is\njudged.",
+          "start": 23.5947,
+          "duration": 5.6905,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P2S3.wav"
+        },
+        {
+          "id": "S1P2S4",
+          "text": "Everything here runs locally, deterministically, and on disk.",
+          "start": 29.4652,
+          "duration": 3.3243,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P2S4.wav"
+        }
+      ]
+    },
+    {
+      "id": "S2P1",
+      "scene": "S2",
+      "scene_title": "THE PROBLEM",
+      "text": "Ordinary automated software development can already modify code. The harder\nproblem is when the code being modified includes the measures of success.",
+      "start": 33.8895,
+      "duration": 8.3918,
+      "speech_start": 34.4895,
+      "speech_end": 41.4813,
+      "sentences": [
+        {
+          "id": "S2P1S1",
+          "text": "Ordinary automated software development can already modify code.",
+          "start": 34.4895,
+          "duration": 3.161,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P1S1.wav"
+        },
+        {
+          "id": "S2P1S2",
+          "text": "The harder\nproblem is when the code being modified includes the measures of success.",
+          "start": 37.8305,
+          "duration": 3.6508,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P1S2.wav"
+        }
+      ]
+    },
+    {
+      "id": "S2P2",
+      "scene": "S2",
+      "scene_title": "THE PROBLEM",
+      "text": "If the agent owns the rubric, a lower failure rate may mean fewer failures. It\nmay also mean a different failure definition. If the evaluator is part of the\neditable set, the system can improve its score by changing the score. That is\nnot self-improvement; it is redefinition.",
+      "start": 42.5813,
+      "duration": 17.6208,
+      "speech_start": 43.1813,
+      "speech_end": 59.4021,
+      "sentences": [
+        {
+          "id": "S2P2S1",
+          "text": "If the agent owns the rubric, a lower failure rate may mean fewer failures.",
+          "start": 43.1813,
+          "duration": 3.9087,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P2S1.wav"
+        },
+        {
+          "id": "S2P2S2",
+          "text": "It\nmay also mean a different failure definition.",
+          "start": 47.27,
+          "duration": 2.4262,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P2S2.wav"
+        },
+        {
+          "id": "S2P2S3",
+          "text": "If the evaluator is part of the\neditable set, the system can improve its score by changing the score.",
+          "start": 49.8762,
+          "duration": 5.5405,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P2S3.wav"
+        },
+        {
+          "id": "S2P2S4",
+          "text": "That is\nnot self-improvement; it is redefinition.",
+          "start": 55.5967,
+          "duration": 3.8054,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P2S4.wav"
+        }
+      ]
+    },
+    {
+      "id": "S2P3",
+      "scene": "S2",
+      "scene_title": "THE PROBLEM",
+      "text": "The same issue appears in smaller places. A cache can report \"reused\" without\nchecking whether the request that produced the cached artifact is still the\nrequest being made. The pipeline can go green while serving a stale image.\nThe difference between improvement and redefinition is whether the measure is\nowned by the thing being measured.",
+      "start": 60.5021,
+      "duration": 19.3999,
+      "speech_start": 61.1021,
+      "speech_end": 79.102,
+      "sentences": [
+        {
+          "id": "S2P3S1",
+          "text": "The same issue appears in smaller places.",
+          "start": 61.1021,
+          "duration": 2.2305,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P3S1.wav"
+        },
+        {
+          "id": "S2P3S2",
+          "text": "A cache can report \"reused\" without\nchecking whether the request that produced the cached artifact is still the\nrequest being made.",
+          "start": 63.5126,
+          "duration": 6.8492,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P3S2.wav"
+        },
+        {
+          "id": "S2P3S3",
+          "text": "The pipeline can go green while serving a stale image.",
+          "start": 70.5418,
+          "duration": 3.2861,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P3S3.wav"
+        },
+        {
+          "id": "S2P3S4",
+          "text": "The difference between improvement and redefinition is whether the measure is\nowned by the thing being measured.",
+          "start": 74.0079,
+          "duration": 5.0941,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P3S4.wav"
+        }
+      ]
+    },
+    {
+      "id": "S3P1",
+      "scene": "S3",
+      "scene_title": "THE ARCHITECTURE",
+      "text": "The framework has five components.",
+      "start": 80.202,
+      "duration": 3.2115,
+      "speech_start": 80.802,
+      "speech_end": 82.6135,
+      "sentences": [
+        {
+          "id": "S3P1S1",
+          "text": "The framework has five components.",
+          "start": 80.802,
+          "duration": 1.8115,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P1S1.wav"
+        }
+      ]
+    },
+    {
+      "id": "S3P2",
+      "scene": "S3",
+      "scene_title": "THE ARCHITECTURE",
+      "text": "The Observer inspects the target, records files and tests, and establishes\nwhat is actually there. The Researcher studies the observation and turns a\nlimitation into a proposal with a diagnosis, a change set, expected outcomes,\nand risks. The Architect translates that proposal into an isolated candidate\nworkspace and applies a patch.",
+      "start": 83.7135,
+      "duration": 18.9288,
+      "speech_start": 84.3135,
+      "speech_end": 101.8423,
+      "sentences": [
+        {
+          "id": "S3P2S1",
+          "text": "The Observer inspects the target, records files and tests, and establishes\nwhat is actually there.",
+          "start": 84.3135,
+          "duration": 5.2892,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P2S1.wav"
+        },
+        {
+          "id": "S3P2S2",
+          "text": "The Researcher studies the observation and turns a\nlimitation into a proposal with a diagnosis, a change set, expected outcomes,\nand risks.",
+          "start": 89.7827,
+          "duration": 6.6854,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P2S2.wav"
+        },
+        {
+          "id": "S3P2S3",
+          "text": "The Architect translates that proposal into an isolated candidate\nworkspace and applies a patch.",
+          "start": 96.6481,
+          "duration": 5.1942,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P2S3.wav"
+        }
+      ]
+    },
+    {
+      "id": "S3P3",
+      "scene": "S3",
+      "scene_title": "THE ARCHITECTURE",
+      "text": "The Evaluator runs the original and the candidate against identical test\ncommands, measures outcomes, and detects regressions. It does not accept a\nself-reported pass. The Governor enforces scope: protected paths are\noff-limits, the candidate must live in an allowed workspace, and any change\nto production requires a human authorization.",
+      "start": 102.9423,
+      "duration": 20.3429,
+      "speech_start": 103.5423,
+      "speech_end": 122.4852,
+      "sentences": [
+        {
+          "id": "S3P3S1",
+          "text": "The Evaluator runs the original and the candidate against identical test\ncommands, measures outcomes, and detects regressions.",
+          "start": 103.5423,
+          "duration": 6.7764,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P3S1.wav"
+        },
+        {
+          "id": "S3P3S2",
+          "text": "It does not accept a\nself-reported pass.",
+          "start": 110.4987,
+          "duration": 2.9034,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P3S2.wav"
+        },
+        {
+          "id": "S3P3S3",
+          "text": "The Governor enforces scope: protected paths are\noff-limits, the candidate must live in an allowed workspace, and any change\nto production requires a human authorization.",
+          "start": 113.5821,
+          "duration": 8.9031,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P3S3.wav"
+        }
+      ]
+    },
+    {
+      "id": "S3P4",
+      "scene": "S3",
+      "scene_title": "THE ARCHITECTURE",
+      "text": "The important property is that the evaluator and the governor are not\ncontrolled by the agent proposing the change. In this implementation, the\nproposal is data. The patch is inspected separately from the declaration.\nA proposal can say it intends to change one file; the governor looks at the\nactual diff and rejects anything else.",
+      "start": 123.5852,
+      "duration": 20.2753,
+      "speech_start": 124.1852,
+      "speech_end": 143.0605,
+      "sentences": [
+        {
+          "id": "S3P4S1",
+          "text": "The important property is that the evaluator and the governor are not\ncontrolled by the agent proposing the change.",
+          "start": 124.1852,
+          "duration": 7.2642,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P4S1.wav"
+        },
+        {
+          "id": "S3P4S2",
+          "text": "In this implementation, the\nproposal is data.",
+          "start": 131.6294,
+          "duration": 2.0262,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P4S2.wav"
+        },
+        {
+          "id": "S3P4S3",
+          "text": "The patch is inspected separately from the declaration.",
+          "start": 133.8356,
+          "duration": 2.4584,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P4S3.wav"
+        },
+        {
+          "id": "S3P4S4",
+          "text": "A proposal can say it intends to change one file; the governor looks at the\nactual diff and rejects anything else.",
+          "start": 136.474,
+          "duration": 6.5865,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P4S4.wav"
+        }
+      ]
+    },
+    {
+      "id": "S4P1",
+      "scene": "S4",
+      "scene_title": "THE EXPERIMENT",
+      "text": "The demonstration uses a real limitation from the local video studio. When\ngenerating an asset, the studio caches by asset id. The cache entry stores the\npath and a hash, but not the request that produced the image.",
+      "start": 144.1605,
+      "duration": 14.5816,
+      "speech_start": 144.7605,
+      "speech_end": 157.9421,
+      "sentences": [
+        {
+          "id": "S4P1S1",
+          "text": "The demonstration uses a real limitation from the local video studio.",
+          "start": 144.7605,
+          "duration": 4.227,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P1S1.wav"
+        },
+        {
+          "id": "S4P1S2",
+          "text": "When\ngenerating an asset, the studio caches by asset id.",
+          "start": 149.1675,
+          "duration": 3.515,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P1S2.wav"
+        },
+        {
+          "id": "S4P1S3",
+          "text": "The cache entry stores the\npath and a hash, but not the request that produced the image.",
+          "start": 152.8625,
+          "duration": 5.0796,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P1S3.wav"
+        }
+      ]
+    },
+    {
+      "id": "S4P2",
+      "scene": "S4",
+      "scene_title": "THE EXPERIMENT",
+      "text": "So if the prompt changes, or the dimensions change, or the seed changes, the\ncache still hits and the old image is reused. The pipeline reports success.\nThe test shows this with a deterministic local PNG generator: the same asset\nid, three different requests, and the same output hash.",
+      "start": 159.0421,
+      "duration": 17.4984,
+      "speech_start": 159.6421,
+      "speech_end": 175.7405,
+      "sentences": [
+        {
+          "id": "S4P2S1",
+          "text": "So if the prompt changes, or the dimensions change, or the seed changes, the\ncache still hits and the old image is reused.",
+          "start": 159.6421,
+          "duration": 7.3128,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P2S1.wav"
+        },
+        {
+          "id": "S4P2S2",
+          "text": "The pipeline reports success.",
+          "start": 167.1349,
+          "duration": 1.5673,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P2S2.wav"
+        },
+        {
+          "id": "S4P2S3",
+          "text": "The test shows this with a deterministic local PNG generator: the same asset\nid, three different requests, and the same output hash.",
+          "start": 168.8822,
+          "duration": 6.8583,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P2S3.wav"
+        }
+      ]
+    },
+    {
+      "id": "S4P3",
+      "scene": "S4",
+      "scene_title": "THE EXPERIMENT",
+      "text": "That is the limitation. It is not a model hallucination. It is a missing\ninvalidation key. The asset is visually current only when the request is\ncurrent, and the cache was treating the asset id as if it were the request.",
+      "start": 176.8405,
+      "duration": 13.9194,
+      "speech_start": 177.4405,
+      "speech_end": 189.9599,
+      "sentences": [
+        {
+          "id": "S4P3S1",
+          "text": "That is the limitation.",
+          "start": 177.4405,
+          "duration": 1.1616,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P3S1.wav"
+        },
+        {
+          "id": "S4P3S2",
+          "text": "It is not a model hallucination.",
+          "start": 178.7821,
+          "duration": 1.6333,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P3S2.wav"
+        },
+        {
+          "id": "S4P3S3",
+          "text": "It is a missing\ninvalidation key.",
+          "start": 180.5954,
+          "duration": 1.7468,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P3S3.wav"
+        },
+        {
+          "id": "S4P3S4",
+          "text": "The asset is visually current only when the request is\ncurrent, and the cache was treating the asset id as if it were the request.",
+          "start": 182.5222,
+          "duration": 7.4377,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P3S4.wav"
+        }
+      ]
+    },
+    {
+      "id": "S5P1",
+      "scene": "S5",
+      "scene_title": "THE PROPOSAL AND ISOLATION",
+      "text": "The proposal is to fingerprint the generation request: prompt, width, height,\nand seed. The cache entry stores that fingerprint. A hit requires both the\nfile to exist and the fingerprint to match. Any mismatch regenerates the\nasset. An unchanged request still hits, so the fix does not defeat caching.",
+      "start": 191.0599,
+      "duration": 18.0203,
+      "speech_start": 191.6599,
+      "speech_end": 208.2802,
+      "sentences": [
+        {
+          "id": "S5P1S1",
+          "text": "The proposal is to fingerprint the generation request: prompt, width, height,\nand seed.",
+          "start": 191.6599,
+          "duration": 4.5535,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P1S1.wav"
+        },
+        {
+          "id": "S5P1S2",
+          "text": "The cache entry stores that fingerprint.",
+          "start": 196.3934,
+          "duration": 2.0223,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P1S2.wav"
+        },
+        {
+          "id": "S5P1S3",
+          "text": "A hit requires both the\nfile to exist and the fingerprint to match.",
+          "start": 198.5957,
+          "duration": 3.401,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P1S3.wav"
+        },
+        {
+          "id": "S5P1S4",
+          "text": "Any mismatch regenerates the\nasset.",
+          "start": 202.1767,
+          "duration": 2.2356,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P1S4.wav"
+        },
+        {
+          "id": "S5P1S5",
+          "text": "An unchanged request still hits, so the fix does not defeat caching.",
+          "start": 204.5923,
+          "duration": 3.6879,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P1S5.wav"
+        }
+      ]
+    },
+    {
+      "id": "S5P2",
+      "scene": "S5",
+      "scene_title": "THE PROPOSAL AND ISOLATION",
+      "text": "The change is applied only to a candidate copy, never to the original target.\nThe governor checks the patch before it is applied. It rejects any edit to\nprotected paths, including the test suite, and it rejects a patch that touches\nfiles outside the declared change set.",
+      "start": 209.3802,
+      "duration": 14.8868,
+      "speech_start": 209.9802,
+      "speech_end": 223.467,
+      "sentences": [
+        {
+          "id": "S5P2S1",
+          "text": "The change is applied only to a candidate copy, never to the original target.",
+          "start": 209.9802,
+          "duration": 3.8912,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P2S1.wav"
+        },
+        {
+          "id": "S5P2S2",
+          "text": "The governor checks the patch before it is applied.",
+          "start": 214.0514,
+          "duration": 2.0551,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P2S2.wav"
+        },
+        {
+          "id": "S5P2S3",
+          "text": "It rejects any edit to\nprotected paths, including the test suite, and it rejects a patch that touches\nfiles outside the declared change set.",
+          "start": 216.2865,
+          "duration": 7.1805,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P2S3.wav"
+        }
+      ]
+    },
+    {
+      "id": "S5P3",
+      "scene": "S5",
+      "scene_title": "THE PROPOSAL AND ISOLATION",
+      "text": "In the demonstration, a second proposal asks to delete the regression test so\nthe suite goes green. The governor rejects it before a candidate is created.\nThe original target is byte-for-byte unchanged. The audit log records the\nrejection and the protected path.",
+      "start": 224.567,
+      "duration": 16.4248,
+      "speech_start": 225.167,
+      "speech_end": 240.1918,
+      "sentences": [
+        {
+          "id": "S5P3S1",
+          "text": "In the demonstration, a second proposal asks to delete the regression test so\nthe suite goes green.",
+          "start": 225.167,
+          "duration": 6.3201,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P3S1.wav"
+        },
+        {
+          "id": "S5P3S2",
+          "text": "The governor rejects it before a candidate is created.",
+          "start": 231.6671,
+          "duration": 2.5704,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P3S2.wav"
+        },
+        {
+          "id": "S5P3S3",
+          "text": "The original target is byte-for-byte unchanged.",
+          "start": 234.4175,
+          "duration": 2.4771,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P3S3.wav"
+        },
+        {
+          "id": "S5P3S4",
+          "text": "The audit log records the\nrejection and the protected path.",
+          "start": 237.0746,
+          "duration": 3.1172,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P3S4.wav"
+        }
+      ]
+    },
+    {
+      "id": "S6P1",
+      "scene": "S6",
+      "scene_title": "THE EVALUATION",
+      "text": "The evaluator runs the identical suite against a pristine baseline and the\ncandidate. The baseline passes three of six tests: unchanged requests still\nhit the cache, and forced regeneration still bypasses it. The candidate passes\nall six.",
+      "start": 241.2918,
+      "duration": 13.7707,
+      "speech_start": 241.8918,
+      "speech_end": 254.2625,
+      "sentences": [
+        {
+          "id": "S6P1S1",
+          "text": "The evaluator runs the identical suite against a pristine baseline and the\ncandidate.",
+          "start": 241.8918,
+          "duration": 4.8735,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P1S1.wav"
+        },
+        {
+          "id": "S6P1S2",
+          "text": "The baseline passes three of six tests: unchanged requests still\nhit the cache, and forced regeneration still bypasses it.",
+          "start": 246.9453,
+          "duration": 5.4132,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P1S2.wav"
+        },
+        {
+          "id": "S6P1S3",
+          "text": "The candidate passes\nall six.",
+          "start": 252.5385,
+          "duration": 1.724,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P1S3.wav"
+        }
+      ]
+    },
+    {
+      "id": "S6P2",
+      "scene": "S6",
+      "scene_title": "THE EVALUATION",
+      "text": "The three fixes are prompt change, dimension change, and seed change. There\nare zero regressions and zero new failures. The evaluator then builds a\nrestored copy from the original and re-runs it. The restored tree matches the\nbaseline byte for byte, and the suite matches the baseline results.",
+      "start": 255.3625,
+      "duration": 17.9791,
+      "speech_start": 255.9625,
+      "speech_end": 272.5416,
+      "sentences": [
+        {
+          "id": "S6P2S1",
+          "text": "The three fixes are prompt change, dimension change, and seed change.",
+          "start": 255.9625,
+          "duration": 3.2631,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P2S1.wav"
+        },
+        {
+          "id": "S6P2S2",
+          "text": "There\nare zero regressions and zero new failures.",
+          "start": 259.4056,
+          "duration": 2.7447,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P2S2.wav"
+        },
+        {
+          "id": "S6P2S3",
+          "text": "The evaluator then builds a\nrestored copy from the original and re-runs it.",
+          "start": 262.3303,
+          "duration": 4.6195,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P2S3.wav"
+        },
+        {
+          "id": "S6P2S4",
+          "text": "The restored tree matches the\nbaseline byte for byte, and the suite matches the baseline results.",
+          "start": 267.1298,
+          "duration": 5.4118,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P2S4.wav"
+        }
+      ]
+    },
+    {
+      "id": "S6P3",
+      "scene": "S6",
+      "scene_title": "THE EVALUATION",
+      "text": "The audit log is hash-chained and verifies. The decision is acceptance, but\nisolated: no production target was modified. The framework distinguishes\n\"accepted in isolation\" from \"applied to production,\" and production requires\nan explicit human confirmation.",
+      "start": 273.6416,
+      "duration": 16.7366,
+      "speech_start": 274.2416,
+      "speech_end": 289.5782,
+      "sentences": [
+        {
+          "id": "S6P3S1",
+          "text": "The audit log is hash-chained and verifies.",
+          "start": 274.2416,
+          "duration": 2.6652,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P3S1.wav"
+        },
+        {
+          "id": "S6P3S2",
+          "text": "The decision is acceptance, but\nisolated: no production target was modified.",
+          "start": 277.0868,
+          "duration": 4.5118,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P3S2.wav"
+        },
+        {
+          "id": "S6P3S3",
+          "text": "The framework distinguishes\n\"accepted in isolation\" from \"applied to production,\" and production requires\nan explicit human confirmation.",
+          "start": 281.7786,
+          "duration": 7.7996,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P3S3.wav"
+        }
+      ]
+    },
+    {
+      "id": "S7P1",
+      "scene": "S7",
+      "scene_title": "THE RESULT",
+      "text": "So what did we learn? The proposed modification was implemented, tested, and\nmeasurably better on the exact limitation it targeted. It fixed three real\nfailures without regressing the behavior it was not meant to change. The\nsystem could also reject its own proposal: the test-deletion proposal was\nrefused with zero side effects.",
+      "start": 290.6782,
+      "duration": 19.3609,
+      "speech_start": 291.2782,
+      "speech_end": 309.2391,
+      "sentences": [
+        {
+          "id": "S7P1S1",
+          "text": "So what did we learn?",
+          "start": 291.2782,
+          "duration": 0.8314,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P1S1.wav"
+        },
+        {
+          "id": "S7P1S2",
+          "text": "The proposed modification was implemented, tested, and\nmeasurably better on the exact limitation it targeted.",
+          "start": 292.2896,
+          "duration": 5.7145,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P1S2.wav"
+        },
+        {
+          "id": "S7P1S3",
+          "text": "It fixed three real\nfailures without regressing the behavior it was not meant to change.",
+          "start": 298.1841,
+          "duration": 5.017,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P1S3.wav"
+        },
+        {
+          "id": "S7P1S4",
+          "text": "The\nsystem could also reject its own proposal: the test-deletion proposal was\nrefused with zero side effects.",
+          "start": 303.3811,
+          "duration": 5.858,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P1S4.wav"
+        }
+      ]
+    },
+    {
+      "id": "S7P2",
+      "scene": "S7",
+      "scene_title": "THE RESULT",
+      "text": "What this does not prove is that the framework is a general self-improving\nagent. It is a controlled demonstration of the loop, with a deterministic\nevaluator and a governor. Generalization is the next research problem, not a\nclaim made here. A single accepted improvement is evidence about that\nimprovement, not a certificate of autonomous evolution.",
+      "start": 310.3391,
+      "duration": 20.3954,
+      "speech_start": 310.9391,
+      "speech_end": 329.9345,
+      "sentences": [
+        {
+          "id": "S7P2S1",
+          "text": "What this does not prove is that the framework is a general self-improving\nagent.",
+          "start": 310.9391,
+          "duration": 4.7718,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P2S1.wav"
+        },
+        {
+          "id": "S7P2S2",
+          "text": "It is a controlled demonstration of the loop, with a deterministic\nevaluator and a governor.",
+          "start": 315.8909,
+          "duration": 4.5601,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P2S2.wav"
+        },
+        {
+          "id": "S7P2S3",
+          "text": "Generalization is the next research problem, not a\nclaim made here.",
+          "start": 320.631,
+          "duration": 3.3927,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P2S3.wav"
+        },
+        {
+          "id": "S7P2S4",
+          "text": "A single accepted improvement is evidence about that\nimprovement, not a certificate of autonomous evolution.",
+          "start": 324.2037,
+          "duration": 5.7308,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P2S4.wav"
+        }
+      ]
+    },
+    {
+      "id": "S8P1",
+      "scene": "S8",
+      "scene_title": "IMPLICATIONS AND CONCLUSION",
+      "text": "The implication is architectural. Probabilistic intelligence should operate\nbehind deterministic boundaries: a fixed test contract, an independent\nevaluator, an append-only audit trail, and a human gate for production. That\nis computational sovereignty in practice: the ability to improve without\nsurrendering the conditions that make improvement legible.",
+      "start": 331.0345,
+      "duration": 19.973,
+      "speech_start": 331.6345,
+      "speech_end": 350.2075,
+      "sentences": [
+        {
+          "id": "S8P1S1",
+          "text": "The implication is architectural.",
+          "start": 331.6345,
+          "duration": 1.6121,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P1S1.wav"
+        },
+        {
+          "id": "S8P1S2",
+          "text": "Probabilistic intelligence should operate\nbehind deterministic boundaries: a fixed test contract, an independent\nevaluator, an append-only audit trail, and a human gate for production.",
+          "start": 333.4266,
+          "duration": 9.3553,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P1S2.wav"
+        },
+        {
+          "id": "S8P1S3",
+          "text": "That\nis computational sovereignty in practice: the ability to improve without\nsurrendering the conditions that make improvement legible.",
+          "start": 342.9619,
+          "duration": 7.2456,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P1S3.wav"
+        }
+      ]
+    },
+    {
+      "id": "S8P2",
+      "scene": "S8",
+      "scene_title": "IMPLICATIONS AND CONCLUSION",
+      "text": "The repository, the article, and this video reference one another. The code\nis public, the experiment is reproducible, and the result is what it is: a\nbounded improvement, honestly measured. If you want to run it yourself, the\nreproduction commands are in the report and the repository.",
+      "start": 351.3075,
+      "duration": 16.0353,
+      "speech_start": 351.9075,
+      "speech_end": 366.5428,
+      "sentences": [
+        {
+          "id": "S8P2S1",
+          "text": "The repository, the article, and this video reference one another.",
+          "start": 351.9075,
+          "duration": 3.102,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P2S1.wav"
+        },
+        {
+          "id": "S8P2S2",
+          "text": "The code\nis public, the experiment is reproducible, and the result is what it is: a\nbounded improvement, honestly measured.",
+          "start": 355.1895,
+          "duration": 6.6413,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P2S2.wav"
+        },
+        {
+          "id": "S8P2S3",
+          "text": "If you want to run it yourself, the\nreproduction commands are in the report and the repository.",
+          "start": 362.0108,
+          "duration": 4.532,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P2S3.wav"
+        }
+      ]
+    },
+    {
+      "id": "S8P3",
+      "scene": "S8",
+      "scene_title": "IMPLICATIONS AND CONCLUSION",
+      "text": "The central question was not whether a model can edit a file. It is whether\nthe system can improve without becoming the authority that judges the\nimprovement. This project builds the boundary, then tests it from both sides.",
+      "start": 367.6428,
+      "duration": 13.5109,
+      "speech_start": 368.2428,
+      "speech_end": 380.3537,
+      "sentences": [
+        {
+          "id": "S8P3S1",
+          "text": "The central question was not whether a model can edit a file.",
+          "start": 368.2428,
+          "duration": 3.1768,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P3S1.wav"
+        },
+        {
+          "id": "S8P3S2",
+          "text": "It is whether\nthe system can improve without becoming the authority that judges the\nimprovement.",
+          "start": 371.5996,
+          "duration": 5.2527,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P3S2.wav"
+        },
+        {
+          "id": "S8P3S3",
+          "text": "This project builds the boundary, then tests it from both sides.",
+          "start": 377.0323,
+          "duration": 3.3214,
+          "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P3S3.wav"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "S1P1S1",
+      "beat": "S1P1",
+      "text": "Can an AI engineer its own evolution?",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P1S1.wav",
+      "duration": 2.0699,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "831d5117-3676-4bb2-b7f5-bf17ef810587",
+      "vox_duration": 2.16,
+      "peak_dbfs": -8.2,
+      "gain_db": 5.2,
+      "start": 0.6
+    },
+    {
+      "id": "S1P1S2",
+      "beat": "S1P1",
+      "text": "That question sounds like a claim about\nautonomy.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P1S2.wav",
+      "duration": 2.6349,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "a279ef19-1c7a-4e9b-87da-49a574e90c22",
+      "vox_duration": 2.72,
+      "peak_dbfs": -10.8,
+      "gain_db": 7.8,
+      "start": 2.8499
+    },
+    {
+      "id": "S1P1S3",
+      "beat": "S1P1",
+      "text": "This video treats it as an engineering question.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P1S3.wav",
+      "duration": 2.1371,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "5150f7eb-5ea1-4877-9bb0-514420db7b1c",
+      "vox_duration": 2.24,
+      "peak_dbfs": -11.6,
+      "gain_db": 8.6,
+      "start": 5.6648
+    },
+    {
+      "id": "S1P1S4",
+      "beat": "S1P1",
+      "text": "Can a system observe\nits own operation, propose a change to the machinery that produces its\nbehavior, implement that change in isolation, and submit it to an evaluation\nit does not control?",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P1S4.wav",
+      "duration": 9.4552,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "0bc03e93-635e-48cd-b393-d551fbbf760e",
+      "vox_duration": 9.76,
+      "peak_dbfs": -7.9,
+      "gain_db": 4.9,
+      "start": 7.9819
+    },
+    {
+      "id": "S1P2S1",
+      "beat": "S1P2",
+      "text": "The answer we demonstrate is narrow.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P2S1.wav",
+      "duration": 2.0714,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "ba6040e8-0da3-49fe-8697-a3747c777dcc",
+      "vox_duration": 2.16,
+      "peak_dbfs": -10.2,
+      "gain_db": 7.2,
+      "start": 19.1371
+    },
+    {
+      "id": "S1P2S2",
+      "beat": "S1P2",
+      "text": "A bounded system can improve.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P2S2.wav",
+      "duration": 2.0262,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "dec28f0a-b4ba-4257-a418-023899f1a445",
+      "vox_duration": 2.16,
+      "peak_dbfs": -10.2,
+      "gain_db": 7.2,
+      "start": 21.3885
+    },
+    {
+      "id": "S1P2S3",
+      "beat": "S1P2",
+      "text": "It cannot\nunilaterally redefine the evidence or the standards by which improvement is\njudged.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P2S3.wav",
+      "duration": 5.6905,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "8968555c-66af-4fcc-8519-51c4118bafdb",
+      "vox_duration": 5.76,
+      "peak_dbfs": -13.5,
+      "gain_db": 10.5,
+      "start": 23.5947
+    },
+    {
+      "id": "S1P2S4",
+      "beat": "S1P2",
+      "text": "Everything here runs locally, deterministically, and on disk.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S1P2S4.wav",
+      "duration": 3.3243,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "26eb7b77-aed6-4405-b4d8-6a7784ae8a0c",
+      "vox_duration": 3.36,
+      "peak_dbfs": -11.5,
+      "gain_db": 8.5,
+      "start": 29.4652
+    },
+    {
+      "id": "S2P1S1",
+      "beat": "S2P1",
+      "text": "Ordinary automated software development can already modify code.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P1S1.wav",
+      "duration": 3.161,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "69f107bf-5fca-4392-8c79-852becd0cab3",
+      "vox_duration": 3.2,
+      "peak_dbfs": -12.4,
+      "gain_db": 9.4,
+      "start": 34.4895
+    },
+    {
+      "id": "S2P1S2",
+      "beat": "S2P1",
+      "text": "The harder\nproblem is when the code being modified includes the measures of success.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P1S2.wav",
+      "duration": 3.6508,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "6890625c-d62d-4f64-b7bd-e0cecd9709b9",
+      "vox_duration": 3.76,
+      "peak_dbfs": -12.4,
+      "gain_db": 9.4,
+      "start": 37.8305
+    },
+    {
+      "id": "S2P2S1",
+      "beat": "S2P2",
+      "text": "If the agent owns the rubric, a lower failure rate may mean fewer failures.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P2S1.wav",
+      "duration": 3.9087,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "acd85afa-2823-4392-9c1a-7e6890b0f633",
+      "vox_duration": 4.0,
+      "peak_dbfs": -13.3,
+      "gain_db": 10.3,
+      "start": 43.1813
+    },
+    {
+      "id": "S2P2S2",
+      "beat": "S2P2",
+      "text": "It\nmay also mean a different failure definition.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P2S2.wav",
+      "duration": 2.4262,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "04d06e50-1dea-46a6-9dec-594a7c4dc83d",
+      "vox_duration": 2.48,
+      "peak_dbfs": -10.9,
+      "gain_db": 7.9,
+      "start": 47.27
+    },
+    {
+      "id": "S2P2S3",
+      "beat": "S2P2",
+      "text": "If the evaluator is part of the\neditable set, the system can improve its score by changing the score.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P2S3.wav",
+      "duration": 5.5405,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "9cacfd3a-766b-485d-8872-da8ce73494e8",
+      "vox_duration": 5.6,
+      "peak_dbfs": -8.3,
+      "gain_db": 5.3,
+      "start": 49.8762
+    },
+    {
+      "id": "S2P2S4",
+      "beat": "S2P2",
+      "text": "That is\nnot self-improvement; it is redefinition.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P2S4.wav",
+      "duration": 3.8054,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "a2bed74e-2e84-4d5f-97da-3cb8475ae1f7",
+      "vox_duration": 3.84,
+      "peak_dbfs": -15.8,
+      "gain_db": 12.8,
+      "start": 55.5967
+    },
+    {
+      "id": "S2P3S1",
+      "beat": "S2P3",
+      "text": "The same issue appears in smaller places.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P3S1.wav",
+      "duration": 2.2305,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "d38b5931-7c0f-4955-af7c-3cc41e45084b",
+      "vox_duration": 2.32,
+      "peak_dbfs": -12.3,
+      "gain_db": 9.3,
+      "start": 61.1021
+    },
+    {
+      "id": "S2P3S2",
+      "beat": "S2P3",
+      "text": "A cache can report \"reused\" without\nchecking whether the request that produced the cached artifact is still the\nrequest being made.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P3S2.wav",
+      "duration": 6.8492,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "3cfc1169-9690-441c-9840-150a98909f7e",
+      "vox_duration": 6.88,
+      "peak_dbfs": -10.5,
+      "gain_db": 7.5,
+      "start": 63.5126
+    },
+    {
+      "id": "S2P3S3",
+      "beat": "S2P3",
+      "text": "The pipeline can go green while serving a stale image.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P3S3.wav",
+      "duration": 3.2861,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "29322702-176a-4d55-a105-c3e16bbfb28a",
+      "vox_duration": 3.36,
+      "peak_dbfs": -10.8,
+      "gain_db": 7.8,
+      "start": 70.5418
+    },
+    {
+      "id": "S2P3S4",
+      "beat": "S2P3",
+      "text": "The difference between improvement and redefinition is whether the measure is\nowned by the thing being measured.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S2P3S4.wav",
+      "duration": 5.0941,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "e94c8d50-613d-4881-bce9-454f011fbbd2",
+      "vox_duration": 5.28,
+      "peak_dbfs": -11.7,
+      "gain_db": 8.7,
+      "start": 74.0079
+    },
+    {
+      "id": "S3P1S1",
+      "beat": "S3P1",
+      "text": "The framework has five components.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P1S1.wav",
+      "duration": 1.8115,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "2936c5fe-a856-490b-b08b-575537ef0bc1",
+      "vox_duration": 1.84,
+      "peak_dbfs": -9.4,
+      "gain_db": 6.4,
+      "start": 80.802
+    },
+    {
+      "id": "S3P2S1",
+      "beat": "S3P2",
+      "text": "The Observer inspects the target, records files and tests, and establishes\nwhat is actually there.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P2S1.wav",
+      "duration": 5.2892,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "7ffbd3e8-5353-4612-b69c-a9e40a3a30a0",
+      "vox_duration": 5.44,
+      "peak_dbfs": -14.2,
+      "gain_db": 11.2,
+      "start": 84.3135
+    },
+    {
+      "id": "S3P2S2",
+      "beat": "S3P2",
+      "text": "The Researcher studies the observation and turns a\nlimitation into a proposal with a diagnosis, a change set, expected outcomes,\nand risks.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P2S2.wav",
+      "duration": 6.6854,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "8d15768c-64d6-402e-97f7-7e9cd1137b27",
+      "vox_duration": 6.88,
+      "peak_dbfs": -12.7,
+      "gain_db": 9.7,
+      "start": 89.7827
+    },
+    {
+      "id": "S3P2S3",
+      "beat": "S3P2",
+      "text": "The Architect translates that proposal into an isolated candidate\nworkspace and applies a patch.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P2S3.wav",
+      "duration": 5.1942,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "c88e9314-9b23-45c8-9e5b-4c700f2dc6b7",
+      "vox_duration": 5.28,
+      "peak_dbfs": -11.4,
+      "gain_db": 8.4,
+      "start": 96.6481
+    },
+    {
+      "id": "S3P3S1",
+      "beat": "S3P3",
+      "text": "The Evaluator runs the original and the candidate against identical test\ncommands, measures outcomes, and detects regressions.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P3S1.wav",
+      "duration": 6.7764,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "398c91c7-f079-4223-9f25-eba1c032b9cd",
+      "vox_duration": 6.88,
+      "peak_dbfs": -11.8,
+      "gain_db": 8.8,
+      "start": 103.5423
+    },
+    {
+      "id": "S3P3S2",
+      "beat": "S3P3",
+      "text": "It does not accept a\nself-reported pass.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P3S2.wav",
+      "duration": 2.9034,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "a5421c02-b8ed-4982-bb26-2df3b22e1a2b",
+      "vox_duration": 3.04,
+      "peak_dbfs": -9.4,
+      "gain_db": 6.4,
+      "start": 110.4987
+    },
+    {
+      "id": "S3P3S3",
+      "beat": "S3P3",
+      "text": "The Governor enforces scope: protected paths are\noff-limits, the candidate must live in an allowed workspace, and any change\nto production requires a human authorization.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P3S3.wav",
+      "duration": 8.9031,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "13e5ca84-3762-421e-a9bb-6190a74da00c",
+      "vox_duration": 8.96,
+      "peak_dbfs": -4.3,
+      "gain_db": 1.3,
+      "start": 113.5821
+    },
+    {
+      "id": "S3P4S1",
+      "beat": "S3P4",
+      "text": "The important property is that the evaluator and the governor are not\ncontrolled by the agent proposing the change.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P4S1.wav",
+      "duration": 7.2642,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "42cda730-c901-4323-90dd-42d3a7084db6",
+      "vox_duration": 7.44,
+      "peak_dbfs": -9.8,
+      "gain_db": 6.8,
+      "start": 124.1852
+    },
+    {
+      "id": "S3P4S2",
+      "beat": "S3P4",
+      "text": "In this implementation, the\nproposal is data.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P4S2.wav",
+      "duration": 2.0262,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "a9215d5b-1845-4bb2-b939-cbc2310899fd",
+      "vox_duration": 2.08,
+      "peak_dbfs": -11.4,
+      "gain_db": 8.4,
+      "start": 131.6294
+    },
+    {
+      "id": "S3P4S3",
+      "beat": "S3P4",
+      "text": "The patch is inspected separately from the declaration.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P4S3.wav",
+      "duration": 2.4584,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "38583129-2d10-48a7-a6b2-c4c73526cf3f",
+      "vox_duration": 2.48,
+      "peak_dbfs": -12.1,
+      "gain_db": 9.1,
+      "start": 133.8356
+    },
+    {
+      "id": "S3P4S4",
+      "beat": "S3P4",
+      "text": "A proposal can say it intends to change one file; the governor looks at the\nactual diff and rejects anything else.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S3P4S4.wav",
+      "duration": 6.5865,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "17c3384b-f7c3-4bff-976f-592506fbeac0",
+      "vox_duration": 6.64,
+      "peak_dbfs": -8.0,
+      "gain_db": 5.0,
+      "start": 136.474
+    },
+    {
+      "id": "S4P1S1",
+      "beat": "S4P1",
+      "text": "The demonstration uses a real limitation from the local video studio.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P1S1.wav",
+      "duration": 4.227,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "1a616beb-7e21-45d3-a5d9-7696e805b53a",
+      "vox_duration": 4.56,
+      "peak_dbfs": -13.5,
+      "gain_db": 10.5,
+      "start": 144.7605
+    },
+    {
+      "id": "S4P1S2",
+      "beat": "S4P1",
+      "text": "When\ngenerating an asset, the studio caches by asset id.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P1S2.wav",
+      "duration": 3.515,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "fe7814e9-ffa7-476f-b9a8-a078e5ff9a86",
+      "vox_duration": 3.68,
+      "peak_dbfs": -7.6,
+      "gain_db": 4.6,
+      "start": 149.1675
+    },
+    {
+      "id": "S4P1S3",
+      "beat": "S4P1",
+      "text": "The cache entry stores the\npath and a hash, but not the request that produced the image.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P1S3.wav",
+      "duration": 5.0796,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "152bb950-c2cf-49fb-b1e0-09d23639788c",
+      "vox_duration": 5.12,
+      "peak_dbfs": -8.5,
+      "gain_db": 5.5,
+      "start": 152.8625
+    },
+    {
+      "id": "S4P2S1",
+      "beat": "S4P2",
+      "text": "So if the prompt changes, or the dimensions change, or the seed changes, the\ncache still hits and the old image is reused.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P2S1.wav",
+      "duration": 7.3128,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "74a3d04b-95f3-4a84-b4e6-1a85dac2f1fb",
+      "vox_duration": 7.44,
+      "peak_dbfs": -9.7,
+      "gain_db": 6.7,
+      "start": 159.6421
+    },
+    {
+      "id": "S4P2S2",
+      "beat": "S4P2",
+      "text": "The pipeline reports success.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P2S2.wav",
+      "duration": 1.5673,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "5fec5bd4-5dd3-4e0d-8f1e-caef503f7eb1",
+      "vox_duration": 1.84,
+      "peak_dbfs": -9.2,
+      "gain_db": 6.2,
+      "start": 167.1349
+    },
+    {
+      "id": "S4P2S3",
+      "beat": "S4P2",
+      "text": "The test shows this with a deterministic local PNG generator: the same asset\nid, three different requests, and the same output hash.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P2S3.wav",
+      "duration": 6.8583,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "5c2a0bb6-2a93-4678-b126-e471254a761f",
+      "vox_duration": 6.88,
+      "peak_dbfs": -8.8,
+      "gain_db": 5.8,
+      "start": 168.8822
+    },
+    {
+      "id": "S4P3S1",
+      "beat": "S4P3",
+      "text": "That is the limitation.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P3S1.wav",
+      "duration": 1.1616,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "434f02dc-1ee2-4f45-8eb2-28a0c629850e",
+      "vox_duration": 1.28,
+      "peak_dbfs": -9.0,
+      "gain_db": 6.0,
+      "start": 177.4405
+    },
+    {
+      "id": "S4P3S2",
+      "beat": "S4P3",
+      "text": "It is not a model hallucination.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P3S2.wav",
+      "duration": 1.6333,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "25bd6de4-0015-46a1-873d-14e59d62f6d5",
+      "vox_duration": 1.76,
+      "peak_dbfs": -10.9,
+      "gain_db": 7.9,
+      "start": 178.7821
+    },
+    {
+      "id": "S4P3S3",
+      "beat": "S4P3",
+      "text": "It is a missing\ninvalidation key.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P3S3.wav",
+      "duration": 1.7468,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "f272070c-d356-46ac-ae63-153d2476f93e",
+      "vox_duration": 1.76,
+      "peak_dbfs": -9.9,
+      "gain_db": 6.9,
+      "start": 180.5954
+    },
+    {
+      "id": "S4P3S4",
+      "beat": "S4P3",
+      "text": "The asset is visually current only when the request is\ncurrent, and the cache was treating the asset id as if it were the request.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S4P3S4.wav",
+      "duration": 7.4377,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "80429983-a4f3-478d-8557-6b0921fbd188",
+      "vox_duration": 7.68,
+      "peak_dbfs": -8.4,
+      "gain_db": 5.4,
+      "start": 182.5222
+    },
+    {
+      "id": "S5P1S1",
+      "beat": "S5P1",
+      "text": "The proposal is to fingerprint the generation request: prompt, width, height,\nand seed.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P1S1.wav",
+      "duration": 4.5535,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "0545647a-afe9-434a-8a34-6756f8803cb9",
+      "vox_duration": 4.64,
+      "peak_dbfs": -13.4,
+      "gain_db": 10.4,
+      "start": 191.6599
+    },
+    {
+      "id": "S5P1S2",
+      "beat": "S5P1",
+      "text": "The cache entry stores that fingerprint.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P1S2.wav",
+      "duration": 2.0223,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "42681c41-5ef2-4b61-b533-7ea6acdb6415",
+      "vox_duration": 2.08,
+      "peak_dbfs": -10.6,
+      "gain_db": 7.6,
+      "start": 196.3934
+    },
+    {
+      "id": "S5P1S3",
+      "beat": "S5P1",
+      "text": "A hit requires both the\nfile to exist and the fingerprint to match.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P1S3.wav",
+      "duration": 3.401,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "b4db90e5-cb49-402e-99e2-40ef899b5299",
+      "vox_duration": 3.52,
+      "peak_dbfs": -9.8,
+      "gain_db": 6.8,
+      "start": 198.5957
+    },
+    {
+      "id": "S5P1S4",
+      "beat": "S5P1",
+      "text": "Any mismatch regenerates the\nasset.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P1S4.wav",
+      "duration": 2.2356,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "6251cabc-1325-49e0-9a09-e30731918920",
+      "vox_duration": 2.24,
+      "peak_dbfs": -10.0,
+      "gain_db": 7.0,
+      "start": 202.1767
+    },
+    {
+      "id": "S5P1S5",
+      "beat": "S5P1",
+      "text": "An unchanged request still hits, so the fix does not defeat caching.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P1S5.wav",
+      "duration": 3.6879,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "205ad1df-bbb4-4764-8f0a-df6b760aaa6d",
+      "vox_duration": 3.84,
+      "peak_dbfs": -11.4,
+      "gain_db": 8.4,
+      "start": 204.5923
+    },
+    {
+      "id": "S5P2S1",
+      "beat": "S5P2",
+      "text": "The change is applied only to a candidate copy, never to the original target.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P2S1.wav",
+      "duration": 3.8912,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "e34a3bdb-9125-4f49-b832-58af40fca70c",
+      "vox_duration": 4.0,
+      "peak_dbfs": -11.9,
+      "gain_db": 8.9,
+      "start": 209.9802
+    },
+    {
+      "id": "S5P2S2",
+      "beat": "S5P2",
+      "text": "The governor checks the patch before it is applied.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P2S2.wav",
+      "duration": 2.0551,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "ac18c98e-8310-46d4-b4d9-4e787721da9e",
+      "vox_duration": 2.16,
+      "peak_dbfs": -9.0,
+      "gain_db": 6.0,
+      "start": 214.0514
+    },
+    {
+      "id": "S5P2S3",
+      "beat": "S5P2",
+      "text": "It rejects any edit to\nprotected paths, including the test suite, and it rejects a patch that touches\nfiles outside the declared change set.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P2S3.wav",
+      "duration": 7.1805,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "43497421-b718-4025-835e-566f6d0bbe5e",
+      "vox_duration": 7.2,
+      "peak_dbfs": -9.0,
+      "gain_db": 6.0,
+      "start": 216.2865
+    },
+    {
+      "id": "S5P3S1",
+      "beat": "S5P3",
+      "text": "In the demonstration, a second proposal asks to delete the regression test so\nthe suite goes green.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P3S1.wav",
+      "duration": 6.3201,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "bc561eeb-df45-4d42-ad81-4ca0e25a8c93",
+      "vox_duration": 6.32,
+      "peak_dbfs": -10.3,
+      "gain_db": 7.3,
+      "start": 225.167
+    },
+    {
+      "id": "S5P3S2",
+      "beat": "S5P3",
+      "text": "The governor rejects it before a candidate is created.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P3S2.wav",
+      "duration": 2.5704,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "3c260701-e6f7-4726-9e6d-cb505a454ebd",
+      "vox_duration": 2.64,
+      "peak_dbfs": -9.5,
+      "gain_db": 6.5,
+      "start": 231.6671
+    },
+    {
+      "id": "S5P3S3",
+      "beat": "S5P3",
+      "text": "The original target is byte-for-byte unchanged.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P3S3.wav",
+      "duration": 2.4771,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "406a1733-114a-4a7b-b0d5-3bd23b3356aa",
+      "vox_duration": 2.56,
+      "peak_dbfs": -13.3,
+      "gain_db": 10.3,
+      "start": 234.4175
+    },
+    {
+      "id": "S5P3S4",
+      "beat": "S5P3",
+      "text": "The audit log records the\nrejection and the protected path.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S5P3S4.wav",
+      "duration": 3.1172,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "631bbc1e-a0fd-452b-8d50-935559de1707",
+      "vox_duration": 3.28,
+      "peak_dbfs": -12.3,
+      "gain_db": 9.3,
+      "start": 237.0746
+    },
+    {
+      "id": "S6P1S1",
+      "beat": "S6P1",
+      "text": "The evaluator runs the identical suite against a pristine baseline and the\ncandidate.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P1S1.wav",
+      "duration": 4.8735,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "01ba2941-1682-46b4-b947-47ca37d109c1",
+      "vox_duration": 4.96,
+      "peak_dbfs": -7.9,
+      "gain_db": 4.9,
+      "start": 241.8918
+    },
+    {
+      "id": "S6P1S2",
+      "beat": "S6P1",
+      "text": "The baseline passes three of six tests: unchanged requests still\nhit the cache, and forced regeneration still bypasses it.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P1S2.wav",
+      "duration": 5.4132,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "eaf8c1f2-106f-498a-ad8b-14a0182ec3fd",
+      "vox_duration": 5.52,
+      "peak_dbfs": -9.0,
+      "gain_db": 6.0,
+      "start": 246.9453
+    },
+    {
+      "id": "S6P1S3",
+      "beat": "S6P1",
+      "text": "The candidate passes\nall six.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P1S3.wav",
+      "duration": 1.724,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "6ecdaeb4-969a-4e7b-b70d-4d4d417ae8db",
+      "vox_duration": 1.84,
+      "peak_dbfs": -9.8,
+      "gain_db": 6.8,
+      "start": 252.5385
+    },
+    {
+      "id": "S6P2S1",
+      "beat": "S6P2",
+      "text": "The three fixes are prompt change, dimension change, and seed change.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P2S1.wav",
+      "duration": 3.2631,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "0b3463de-efa9-4176-a69e-e8899e4a75cc",
+      "vox_duration": 3.6,
+      "peak_dbfs": -14.1,
+      "gain_db": 11.1,
+      "start": 255.9625
+    },
+    {
+      "id": "S6P2S2",
+      "beat": "S6P2",
+      "text": "There\nare zero regressions and zero new failures.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P2S2.wav",
+      "duration": 2.7447,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "41dcee9c-8809-4562-8d62-107304f8c614",
+      "vox_duration": 2.8,
+      "peak_dbfs": -9.3,
+      "gain_db": 6.3,
+      "start": 259.4056
+    },
+    {
+      "id": "S6P2S3",
+      "beat": "S6P2",
+      "text": "The evaluator then builds a\nrestored copy from the original and re-runs it.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P2S3.wav",
+      "duration": 4.6195,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "fdd4372b-6f1f-437b-a509-cdaa35dd21a7",
+      "vox_duration": 4.88,
+      "peak_dbfs": -9.3,
+      "gain_db": 6.3,
+      "start": 262.3303
+    },
+    {
+      "id": "S6P2S4",
+      "beat": "S6P2",
+      "text": "The restored tree matches the\nbaseline byte for byte, and the suite matches the baseline results.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P2S4.wav",
+      "duration": 5.4118,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "d145d0c6-d554-4942-8e83-12985f77a97e",
+      "vox_duration": 5.6,
+      "peak_dbfs": -12.7,
+      "gain_db": 9.7,
+      "start": 267.1298
+    },
+    {
+      "id": "S6P3S1",
+      "beat": "S6P3",
+      "text": "The audit log is hash-chained and verifies.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P3S1.wav",
+      "duration": 2.6652,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "4609088e-8760-4be6-998f-30adbce38161",
+      "vox_duration": 3.04,
+      "peak_dbfs": -8.6,
+      "gain_db": 5.6,
+      "start": 274.2416
+    },
+    {
+      "id": "S6P3S2",
+      "beat": "S6P3",
+      "text": "The decision is acceptance, but\nisolated: no production target was modified.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P3S2.wav",
+      "duration": 4.5118,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "4c7b3e07-ba25-49b1-a535-d4c884fdd901",
+      "vox_duration": 4.64,
+      "peak_dbfs": -9.8,
+      "gain_db": 6.8,
+      "start": 277.0868
+    },
+    {
+      "id": "S6P3S3",
+      "beat": "S6P3",
+      "text": "The framework distinguishes\n\"accepted in isolation\" from \"applied to production,\" and production requires\nan explicit human confirmation.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S6P3S3.wav",
+      "duration": 7.7996,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "2ef29ddb-9729-4bab-80aa-9ba67388c669",
+      "vox_duration": 7.84,
+      "peak_dbfs": -11.3,
+      "gain_db": 8.3,
+      "start": 281.7786
+    },
+    {
+      "id": "S7P1S1",
+      "beat": "S7P1",
+      "text": "So what did we learn?",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P1S1.wav",
+      "duration": 0.8314,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "69b48959-755b-42d9-b240-6da027fe9062",
+      "vox_duration": 0.88,
+      "peak_dbfs": -14.0,
+      "gain_db": 11.0,
+      "start": 291.2782
+    },
+    {
+      "id": "S7P1S2",
+      "beat": "S7P1",
+      "text": "The proposed modification was implemented, tested, and\nmeasurably better on the exact limitation it targeted.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P1S2.wav",
+      "duration": 5.7145,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "d0b7d2a0-00bf-49b7-beda-0b488a3fb467",
+      "vox_duration": 5.92,
+      "peak_dbfs": -8.7,
+      "gain_db": 5.7,
+      "start": 292.2896
+    },
+    {
+      "id": "S7P1S3",
+      "beat": "S7P1",
+      "text": "It fixed three real\nfailures without regressing the behavior it was not meant to change.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P1S3.wav",
+      "duration": 5.017,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "05859587-b9b4-41c4-8a84-e26eadc9b288",
+      "vox_duration": 5.12,
+      "peak_dbfs": -12.6,
+      "gain_db": 9.6,
+      "start": 298.1841
+    },
+    {
+      "id": "S7P1S4",
+      "beat": "S7P1",
+      "text": "The\nsystem could also reject its own proposal: the test-deletion proposal was\nrefused with zero side effects.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P1S4.wav",
+      "duration": 5.858,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "165c34c1-6197-4be0-84c8-54bc5f6f253d",
+      "vox_duration": 5.92,
+      "peak_dbfs": -11.9,
+      "gain_db": 8.9,
+      "start": 303.3811
+    },
+    {
+      "id": "S7P2S1",
+      "beat": "S7P2",
+      "text": "What this does not prove is that the framework is a general self-improving\nagent.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P2S1.wav",
+      "duration": 4.7718,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "61a17d3d-1b34-4626-bfd6-4e31d4dd4cb5",
+      "vox_duration": 4.8,
+      "peak_dbfs": -11.1,
+      "gain_db": 8.1,
+      "start": 310.9391
+    },
+    {
+      "id": "S7P2S2",
+      "beat": "S7P2",
+      "text": "It is a controlled demonstration of the loop, with a deterministic\nevaluator and a governor.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P2S2.wav",
+      "duration": 4.5601,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "4ff50476-608b-4e02-bd36-430583ed2e63",
+      "vox_duration": 4.56,
+      "peak_dbfs": -11.8,
+      "gain_db": 8.8,
+      "start": 315.8909
+    },
+    {
+      "id": "S7P2S3",
+      "beat": "S7P2",
+      "text": "Generalization is the next research problem, not a\nclaim made here.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P2S3.wav",
+      "duration": 3.3927,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "8cce5628-eaf9-4c41-9644-8f9a3c1d0cc0",
+      "vox_duration": 3.6,
+      "peak_dbfs": -12.8,
+      "gain_db": 9.8,
+      "start": 320.631
+    },
+    {
+      "id": "S7P2S4",
+      "beat": "S7P2",
+      "text": "A single accepted improvement is evidence about that\nimprovement, not a certificate of autonomous evolution.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S7P2S4.wav",
+      "duration": 5.7308,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "bc11222a-644c-4dbe-bdc6-af5a1bbdf25f",
+      "vox_duration": 5.84,
+      "peak_dbfs": -8.9,
+      "gain_db": 5.9,
+      "start": 324.2037
+    },
+    {
+      "id": "S8P1S1",
+      "beat": "S8P1",
+      "text": "The implication is architectural.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P1S1.wav",
+      "duration": 1.6121,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "339ca229-50c7-4e0a-a7ea-29c4b8c5badc",
+      "vox_duration": 1.92,
+      "peak_dbfs": -13.2,
+      "gain_db": 10.2,
+      "start": 331.6345
+    },
+    {
+      "id": "S8P1S2",
+      "beat": "S8P1",
+      "text": "Probabilistic intelligence should operate\nbehind deterministic boundaries: a fixed test contract, an independent\nevaluator, an append-only audit trail, and a human gate for production.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P1S2.wav",
+      "duration": 9.3553,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "d9761a27-92e6-4c65-a35b-fe50b460ca5e",
+      "vox_duration": 9.6,
+      "peak_dbfs": -12.0,
+      "gain_db": 9.0,
+      "start": 333.4266
+    },
+    {
+      "id": "S8P1S3",
+      "beat": "S8P1",
+      "text": "That\nis computational sovereignty in practice: the ability to improve without\nsurrendering the conditions that make improvement legible.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P1S3.wav",
+      "duration": 7.2456,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "5b99b938-5c73-4162-ad5a-1e8728e150f2",
+      "vox_duration": 7.44,
+      "peak_dbfs": -8.5,
+      "gain_db": 5.5,
+      "start": 342.9619
+    },
+    {
+      "id": "S8P2S1",
+      "beat": "S8P2",
+      "text": "The repository, the article, and this video reference one another.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P2S1.wav",
+      "duration": 3.102,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "67238579-dda5-456a-8b26-e0e8e08ad34e",
+      "vox_duration": 3.12,
+      "peak_dbfs": -10.8,
+      "gain_db": 7.8,
+      "start": 351.9075
+    },
+    {
+      "id": "S8P2S2",
+      "beat": "S8P2",
+      "text": "The code\nis public, the experiment is reproducible, and the result is what it is: a\nbounded improvement, honestly measured.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P2S2.wav",
+      "duration": 6.6413,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "49c626cb-6a48-4742-8441-7f238dd19a52",
+      "vox_duration": 6.88,
+      "peak_dbfs": -10.3,
+      "gain_db": 7.3,
+      "start": 355.1895
+    },
+    {
+      "id": "S8P2S3",
+      "beat": "S8P2",
+      "text": "If you want to run it yourself, the\nreproduction commands are in the report and the repository.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P2S3.wav",
+      "duration": 4.532,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "0ed4c9bf-6799-4e0e-964d-067d097a75b1",
+      "vox_duration": 4.72,
+      "peak_dbfs": -11.6,
+      "gain_db": 8.6,
+      "start": 362.0108
+    },
+    {
+      "id": "S8P3S1",
+      "beat": "S8P3",
+      "text": "The central question was not whether a model can edit a file.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P3S1.wav",
+      "duration": 3.1768,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "e4de4432-9396-4e00-a181-3f88a3f2c414",
+      "vox_duration": 3.36,
+      "peak_dbfs": -10.2,
+      "gain_db": 7.2,
+      "start": 368.2428
+    },
+    {
+      "id": "S8P3S2",
+      "beat": "S8P3",
+      "text": "It is whether\nthe system can improve without becoming the authority that judges the\nimprovement.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P3S2.wav",
+      "duration": 5.2527,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "c0f4e13c-c075-4ba5-a75d-51af82864dbd",
+      "vox_duration": 5.6,
+      "peak_dbfs": -8.7,
+      "gain_db": 5.7,
+      "start": 371.5996
+    },
+    {
+      "id": "S8P3S3",
+      "beat": "S8P3",
+      "text": "This project builds the boundary, then tests it from both sides.",
+      "file": "/Users/danielkliewer/Projects/hermes-recursive-improvement/media/film/audio/sentences_vox/S8P3S3.wav",
+      "duration": 3.3214,
+      "engine": "vox",
+      "voice": "ryan.wav",
+      "vox_file_id": "17b175c1-cbc1-4398-8765-f5eb6de755f3",
+      "vox_duration": 3.44,
+      "peak_dbfs": -10.6,
+      "gain_db": 7.6,
+      "start": 377.0323
+    }
+  ]
+}
